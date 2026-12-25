@@ -2,14 +2,14 @@
 
 Ứng dụng Android chính thức cho **Family VoIP - Gọi Gia Đình**, tổng đài gọi thoại, gọi video và nhắn tin nội bộ gia đình tự host trên Home Assistant.
 
-- **Tải APK mới nhất:** [family_voip-android-0.4.0-release.apk](apk/family_voip-android-0.4.0-release.apk)
+- **Tải APK mới nhất:** [family_voip-android-0.5.0-release.apk](apk/family_voip-android-0.5.0-release.apk)
 - **Trang phát hành:** [GitHub Releases](https://github.com/trankhanhduy2929-beep/family_voip_apk/releases/latest)
 - **Kiểm tra mã băm:** [SHA256SUMS](SHA256SUMS)
 - **Lịch sử phiên bản:** [CHANGELOG.md](CHANGELOG.md)
 
-Phiên bản APK hiện tại: **0.4.0** (versionCode 4, Android 7.0 trở lên), ký bằng upload key phát hành. Add-on máy chủ khuyến nghị: **Family VoIP 0.4.0**.
+Phiên bản APK hiện tại: **0.5.0** (versionCode 5, Android 7.0 trở lên), ký bằng upload key phát hành. Add-on máy chủ khuyến nghị: **Family VoIP 0.5.0**.
 
-> **Nâng cấp từ APK 0.2.0:** bản 0.4.0 dùng khoá ký phát hành mới thay cho khoá debug cũ. Hãy gỡ bản 0.2.0 một lần rồi cài 0.4.0; dữ liệu trên add-on vẫn giữ nguyên.
+> **Nâng cấp:** từ APK 0.4.0 cài đè trực tiếp lên 0.5.0, giữ nguyên dữ liệu và phiên đăng nhập. Người đang cài APK 0.2.0 (debug key cũ) cần gỡ bản 0.2.0 một lần rồi cài 0.5.0; dữ liệu trên add-on vẫn giữ nguyên.
 
 ---
 
@@ -41,6 +41,8 @@ Phiên bản APK hiện tại: **0.4.0** (versionCode 4, Android 7.0 trở lên)
 - **Thông báo tin nhắn mới và cuộc gọi nhỡ:** báo “Tin nhắn mới từ Mẹ” (hoặc tên nhóm), bấm vào mở đúng hội thoại; báo “Cuộc gọi nhỡ từ Bố” kèm nút **Gọi lại**.
 - **Trả lời từ màn hình khoá:** thông báo cuộc gọi đến có chuông, rung và nút **Nghe máy**, **Trả lời video**, **Chỉ nghe**, **Từ chối**. Bấm trả lời sẽ mở app và kết nối cuộc gọi; bấm từ chối xử lý ngay trên service.
 - **Điều khiển âm thanh cuộc gọi:** nút **Âm thanh** chuyển giữa loa ngoài, ống nghe, tai nghe có dây và Bluetooth (Android 12+).
+- **Không bị cắt micro khi chạy nền (Android 12–16):** app dùng foreground service type `microphone`/`camera` trong lúc gọi; Cài đặt có bảng **Chạy nền & quyền micro** kiểm tra và sửa nhanh quyền micro/camera, tối ưu pin, hạn chế chạy nền, thông báo, toàn màn hình và tự khởi chạy ROM hãng.
+- **Giao diện tối ưu theo thiết bị:** sidebar thu gọn trên tablet/laptop, thẻ gọi gọn 2 cột trên điện thoại, chat full màn hình khi mở hội thoại, Cài đặt chia cột cân bằng trên màn rộng và một cột trên điện thoại.
 - **Tự bật lại sau khi khởi động lại máy:** service tự khôi phục nếu trực tuyến nền đang bật (trừ khi bị Force stop hoặc ROM chặn).
 - **Quản lý thiết bị:** xem danh sách thiết bị đang đăng nhập và thu hồi phiên từ xa trong Cài đặt; token nền mã hoá bằng Android Keystore.
 - **Tiết kiệm pin và kiểm tra cập nhật:** công tắc **Trực tuyến nền** trong Cài đặt để tắt hẳn kết nối nền khi cần; nút **Kiểm tra bản cập nhật** mở trang GitHub Releases.
@@ -61,13 +63,13 @@ Phiên bản APK hiện tại: **0.4.0** (versionCode 4, Android 7.0 trở lên)
 | Thành phần | Yêu cầu |
 | --- | --- |
 | Điện thoại | Android 7.0 (API 24) trở lên |
-| Máy chủ | Home Assistant chạy add-on **Family VoIP - Gọi nội bộ gia đình** 0.4.0 (khuyến nghị) |
+| Máy chủ | Home Assistant chạy add-on **Family VoIP - Gọi nội bộ gia đình** 0.5.0 (khuyến nghị) |
 | Kiến trúc Home Assistant | `amd64` hoặc `aarch64` |
 | Mạng trong nhà | Điện thoại và Home Assistant cùng Wi-Fi/LAN, hoặc cùng mạng Tailscale/WireGuard |
 | Gọi ngoài mạng/4G | Điện thoại truy cập được HTTPS của add-on qua Internet/VPN; cấu hình thêm TURN nếu mạng dùng CGNAT hoặc NAT đối xứng |
 | Quyền trên điện thoại | Micro, camera, thông báo, Bluetooth (khi dùng loa/tai nghe Bluetooth); nên tắt tối ưu pin cho app |
 
-APK 0.4.0 hoạt động tốt nhất với add-on 0.4.0. Với add-on 0.3.0, app vẫn nhận cuộc gọi và tin nhắn nhưng tên nhóm trong thông báo tin nhắn có thể dùng tên dự phòng. Người đang cài APK 0.2.0 ký debug key cần gỡ bản cũ một lần trước khi cài 0.4.0.
+APK 0.5.0 hoạt động tốt nhất với add-on 0.5.0. Với add-on 0.4.0/0.3.0, app vẫn nhận cuộc gọi và tin nhắn nhưng không có bảng chẩn đoán **Chạy nền & quyền micro** mới và tên nhóm có thể dùng tên dự phòng. Người đang cài APK 0.2.0 ký debug key cần gỡ bản cũ một lần trước khi cài 0.5.0.
 
 ---
 
@@ -99,16 +101,16 @@ App Android cần truy cập được HTTPS tới add-on. Trong LAN, dùng `http
 
 ## 4. Cài đặt APK lên điện thoại
 
-1. Tải file [family_voip-android-0.4.0-release.apk](apk/family_voip-android-0.4.0-release.apk) hoặc tải từ [GitHub Releases](https://github.com/trankhanhduy2929-beep/family_voip_apk/releases/latest).
+1. Tải file [family_voip-android-0.5.0-release.apk](apk/family_voip-android-0.5.0-release.apk) hoặc tải từ [GitHub Releases](https://github.com/trankhanhduy2929-beep/family_voip_apk/releases/latest).
 2. Nếu muốn kiểm tra file tải về, so sánh mã SHA-256 với nội dung [SHA256SUMS](SHA256SUMS):
 
    ```text
-   9661dbc73dfe37bb38a9df9176e87564247facd133ffbd51e2454ee05477e68d  family_voip-android-0.4.0-release.apk
+   df1345dab5e17abede200d5c3d9fc4473849a2bacf994fed1006ff899db9aee1  family_voip-android-0.5.0-release.apk
    ```
 
-   Trên điện thoại có thể dùng app kiểm tra checksum, hoặc trên máy tính chạy `sha256sum family_voip-android-0.4.0-release.apk`.
+   Trên điện thoại có thể dùng app kiểm tra checksum, hoặc trên máy tính chạy `sha256sum family_voip-android-0.5.0-release.apk`.
 3. Mở file APK trên điện thoại. Nếu Android hỏi, cho phép trình quản lý tệp/trình duyệt **cài đặt ứng dụng không xác định**.
-4. Bấm **Cài đặt**. Bản 0.4.0 dùng upload key phát hành mới. Nếu máy đang cài APK 0.2.0 (debug key), gỡ bản 0.2.0 trước rồi cài 0.4.0; dữ liệu trên add-on không bị xoá. Các bản 0.4.x sau này sẽ cài đè được lên nhau.
+4. Bấm **Cài đặt**. Bản 0.5.0 cài đè trực tiếp lên 0.4.0, giữ nguyên dữ liệu app và phiên đăng nhập. Nếu máy đang cài APK 0.2.0 (debug key cũ), gỡ bản 0.2.0 trước rồi cài 0.5.0; dữ liệu trên add-on không bị xoá.
 
 ---
 
@@ -130,15 +132,20 @@ App Android cần truy cập được HTTPS tới add-on. Trong LAN, dùng `http
 
 ## 6. Bật quyền chạy nền và nhận cuộc gọi
 
-APK 0.4.0 dùng foreground service với thông báo thường trực. Service mở một WebSocket riêng tới add-on, đổ chuông cuộc gọi đến, báo tin nhắn mới, báo cuộc gọi nhỡ kèm nút **Gọi lại** và phối hợp với WebView để kết nối cuộc gọi. Khi app đang mở, service nhả wake lock/Wi-Fi lock; khi chạy nền, service giữ kết nối để không bỏ lỡ cuộc gọi. Công tắc **Trực tuyến nền** trong Cài đặt tắt hẳn service nền khi bạn muốn tiết kiệm pin.
+APK 0.5.0 dùng foreground service với thông báo thường trực. Service mở một WebSocket riêng tới add-on, đổ chuông cuộc gọi đến, báo tin nhắn mới, báo cuộc gọi nhỡ kèm nút **Gọi lại** và phối hợp với WebView để kết nối cuộc gọi. Khi app đang mở, service nhả wake lock/Wi-Fi lock; khi chạy nền, service giữ kết nối để không bỏ lỡ cuộc gọi. Công tắc **Trực tuyến nền** trong Cài đặt tắt hẳn service nền khi bạn muốn tiết kiệm pin.
+
+**Không bị cắt micro trên Android 12–16:** khi cuộc gọi bắt đầu lúc app đang mở, service tự nâng foreground service type thêm `microphone` (và `camera` nếu gọi video) để hệ thống không tắt tiếng khi bạn chuyển app hoặc khoá màn hình; kết thúc cuộc gọi service hạ về `specialUse`. Cuộc gọi vẫn giữ micro kể cả khi công tắc **Trực tuyến nền** đang tắt. Nếu Android 15/16 hoặc ROM hãng chặn tự bật lại sau reboot, app hiện thông báo **“Trực tuyến nền chưa tự bật lại”** để bạn mở app.
 
 ### Bắt buộc kiểm tra
 
-1. **Quyền thông báo:** Android 13+ phải cho phép Thông báo. Vào **Cài đặt → Gọi trên điện thoại**; nếu thấy nút **Quyền thông báo**, bấm và bật quyền cho app.
-2. **Tối ưu pin:** vào **Cài đặt → Gọi trên điện thoại → Tối ưu pin**, chọn **Không tối ưu hoá** (hoặc **Unrestricted**) cho Gọi Gia Đình. Một số hãng như Xiaomi, OPPO, vivo, Samsung còn có mục tự khởi chạy và khoá app gần đây; nên cho phép app chạy nền và khoá app trong đa nhiệm.
-3. **Toàn màn hình (Android 14+):** nếu mục **Toàn màn hình** xuất hiện trong **Cài đặt → Gọi trên điện thoại**, bấm và bật quyền. Khi chưa bật, cuộc gọi vẫn đổ chuông và hiện thẻ thông báo đầu màn hình để trả lời, nhưng màn hình khoá có thể không tự sáng.
-4. **Bluetooth:** lần đầu chọn đường tiếng Bluetooth trong cuộc gọi, đồng ý quyền **Thiết bị lân cận/Bluetooth** (Android 12+).
-5. **Không chọn Force stop:** nếu bạn vào Cài đặt hệ thống và bấm **Force stop**, service sẽ dừng và không tự bật lại sau reboot cho tới khi mở app. Vuốt app khỏi đa nhiệm thì service vẫn tiếp tục chạy. Khi khởi động lại điện thoại bình thường, service tự bật lại nếu **Trực tuyến nền** đang bật; Android 15 hoặc một số ROM hãng có thể chặn, khi đó mở app một lần.
+1. **Bảng Chạy nền & quyền micro:** mở **Cài đặt → Gọi trên điện thoại**. Bảng này hiển thị trạng thái Micro, Camera, Tối ưu pin, Chạy nền, Thông báo và Toàn màn hình cuộc gọi, kèm nút sửa nhanh từng mục (và nút **Mở cài đặt tự khởi chạy (ROM hãng)** nếu máy có).
+2. **Quyền micro & camera:** bấm **Cấp quyền** ở mục Micro (bắt buộc để gọi và giữ tiếng khi khoá màn hình) và Camera (cho gọi video). Nếu Android không hiện hộp thoại, bấm **Cài đặt ứng dụng** để bật quyền thủ công.
+3. **Tối ưu pin:** bấm **Tắt tối ưu** để xin miễn tối ưu pin, hoặc vào Cài đặt hệ thống → Pin → **Không tối ưu hoá / Unrestricted** cho Gọi Gia Đình. Một số hãng như Xiaomi, OPPO, vivo, Samsung còn có mục tự khởi chạy và khoá app gần đây; nên cho phép app chạy nền và khoá app trong đa nhiệm.
+4. **Chạy nền bị hạn chế:** nếu mục **Chạy nền** báo *Đang bị hạn chế*, bấm **Mở cài đặt** → Pin → chọn **Không hạn chế**.
+5. **Thông báo (Android 13+):** bảo đảm mục **Thông báo** báo *Đã cấp*; nếu chưa, bấm **Bật** để mở cài đặt thông báo.
+6. **Toàn màn hình (Android 14+):** nếu mục **Toàn màn hình cuộc gọi** chưa bật, bấm **Bật**. Khi chưa bật, cuộc gọi vẫn đổ chuông và hiện thẻ thông báo đầu màn hình để trả lời, nhưng màn hình khoá có thể không tự sáng.
+7. **Bluetooth:** lần đầu chọn đường tiếng Bluetooth trong cuộc gọi, đồng ý quyền **Thiết bị lân cận/Bluetooth** (Android 12+).
+8. **Không chọn Force stop:** nếu bạn vào Cài đặt hệ thống và bấm **Force stop**, service sẽ dừng và không tự bật lại sau reboot cho tới khi mở app. Vuốt app khỏi đa nhiệm thì service vẫn tiếp tục chạy. Khi khởi động lại điện thoại bình thường, service tự bật lại nếu **Trực tuyến nền** đang bật; Android 15/16 hoặc một số ROM hãng có thể chặn — khi đó app hiện thông báo nhắc mở app.
 
 ### Cách thử
 
@@ -274,7 +281,7 @@ Hiển thị phiên bản add-on, thành viên, thông tin bảo mật và nút 
 
 ### Cập nhật APK
 
-Bấm **Kiểm tra bản cập nhật** trong **Cài đặt → Gọi trên điện thoại** để mở trang Releases, hoặc tải APK mới trong [Releases](https://github.com/trankhanhduy2929-beep/family_voip_apk/releases) rồi cài đè. Từ bản 0.4.0, các bản APK chính thức dùng chung upload key phát hành nên cài đè giữ nguyên dữ liệu app và phiên đăng nhập. Bản 0.4.0 không cài đè được lên APK 0.2.0 (debug key cũ): gỡ bản 0.2.0 một lần rồi cài 0.4.0.
+Bấm **Kiểm tra bản cập nhật** trong **Cài đặt → Gọi trên điện thoại** để mở trang Releases, hoặc tải APK mới trong [Releases](https://github.com/trankhanhduy2929-beep/family_voip_apk/releases) rồi cài đè. Từ bản 0.4.0, các bản APK chính thức dùng chung upload key phát hành nên cài đè giữ nguyên dữ liệu app và phiên đăng nhập. Bản 0.5.0 cài đè trực tiếp lên 0.4.0. APK 0.2.0 (debug key cũ) phải gỡ một lần trước khi cài 0.5.0.
 
 Khi add-on được nâng cấp, mở lại app hoặc bấm **Tải lại app** để tải giao diện mới.
 
@@ -298,10 +305,11 @@ Toàn bộ dữ liệu gia đình nằm trong `/data` của add-on: `family_voip
 | --- | --- |
 | Không tìm thấy máy chủ trong LAN | Kiểm tra điện thoại cùng Wi-Fi với Home Assistant, router không bật AP/Client Isolation, add-on đã map cổng `8096/udp`; nhập tay `https://<IP-HA>:8443`. |
 | WebView báo lỗi chứng chỉ | Chỉ tiếp tục với đúng địa chỉ máy chủ nhà. Nếu đổi IP/tên miền, dùng **Đổi máy chủ** để nhập địa chỉ mới. |
-| App không đổ chuông hoặc không báo tin nhắn/cuộc gọi nhỡ khi đóng | Kiểm tra thông báo thường trực “Gọi Gia Đình đang trực tuyến” còn hiện; kiểm tra công tắc **Trực tuyến nền** đang bật; cấp quyền **Thông báo**; bấm **Tối ưu pin** để tắt tối ưu hoá; bật **Toàn màn hình** nếu có; kiểm tra kênh thông báo **Tin nhắn mới** và **Cuộc gọi nhỡ** không bị tắt; không chọn Force stop. |
-| Không tự bật lại sau khi khởi động lại máy | Mở app một lần để bật lại; kiểm tra công tắc **Trực tuyến nền** và tối ưu pin. Android 15 hoặc ROM hãng có thể chặn khởi động service nền sau reboot. |
+| App không đổ chuông hoặc không báo tin nhắn/cuộc gọi nhỡ khi đóng | Mở **Cài đặt → Gọi trên điện thoại → Chạy nền & quyền micro** xem mục nào đang thiếu và bấm nút sửa; kiểm tra công tắc **Trực tuyến nền** đang bật; kiểm tra kênh thông báo **Tin nhắn mới** và **Cuộc gọi nhỡ** không bị tắt; không chọn Force stop. |
+| Micro bị tắt khi khoá màn hình hoặc chuyển app (Android 12–16) | Cập nhật APK 0.5.0; cấp quyền **Micro**; trong bảng **Chạy nền & quyền micro** bật **Tắt tối ưu pin** và mở **Tự khởi chạy** nếu ROM có; kiểm tra mục **Chạy nền** không báo bị hạn chế. |
+| Không tự bật lại sau khi khởi động lại máy | Nếu thấy thông báo **“Trực tuyến nền chưa tự bật lại”**, bấm vào để mở app và bật lại; kiểm tra công tắc **Trực tuyến nền**, tối ưu pin và mục **Tự khởi chạy** của ROM. Android 15/16 hoặc ROM hãng có thể chặn khởi động service nền sau reboot. |
 | Không chuyển được sang loa/tai nghe Bluetooth | Đồng ý quyền **Thiết bị lân cận/Bluetooth** khi được hỏi; kiểm tra thiết bị Bluetooth đã kết nối trong Cài đặt hệ thống. |
-| Bấm thông báo tin nhắn không mở đúng hội thoại | Cần add-on 0.4.0 để có thông tin hội thoại; kiểm tra app còn đăng nhập đúng hồ sơ. |
+| Bấm thông báo tin nhắn không mở đúng hội thoại | Cần add-on 0.4.0 trở lên để có thông tin hội thoại; kiểm tra app còn đăng nhập đúng hồ sơ. |
 | Service nền tự tắt sau một lúc | Tắt tối ưu pin, cho phép tự khởi chạy và khoá app trong đa nhiệm (đặc biệt trên Xiaomi, OPPO, vivo, Samsung). |
 | Không có chuông nhưng vẫn thấy cuộc gọi | Kiểm tra âm lượng chuông/thông báo, chế độ im lặng hoặc Không làm phiền của điện thoại. |
 | Android 14 không tự sáng màn hình khoá | Vào **Cài đặt → Gọi trên điện thoại → Toàn màn hình** và bật quyền, hoặc mở khoá rồi trả lời từ thẻ thông báo. |
@@ -310,7 +318,7 @@ Toàn bộ dữ liệu gia đình nằm trong `/data` của add-on: `family_voip
 | Trình duyệt LAN không có micro/camera | Dùng `https://<IP-HA>:8443` hoặc mở qua thanh bên Home Assistant. Trên trình duyệt, chạm nhẹ màn hình một lần nếu chưa nghe thấy tiếng do chính sách autoplay. |
 | Không thấy nút tạo nhóm | Cần ít nhất một người thân khác trong nhà; nút **+** nằm ở đầu cột Tin nhắn. |
 | Quên PIN | Nhờ quản trị gia đình khác đặt lại PIN trong **Người thân trong nhà**. |
-| Cài APK báo chữ ký khác | Gỡ bản đang cài (ví dụ APK 0.2.0 debug key) rồi cài lại APK 0.4.0 chính thức từ repo này. |
+| Cài APK báo chữ ký khác | Gỡ bản đang cài (ví dụ APK 0.2.0 debug key) rồi cài lại APK 0.5.0 chính thức từ repo này. |
 | Đổi máy chủ xong không nhận cuộc gọi | Sau khi đổi máy chủ, đăng nhập lại để app bật service nền với địa chỉ mới. |
 
 ---
@@ -324,7 +332,7 @@ Toàn bộ dữ liệu gia đình nằm trong `/data` của add-on: `family_voip
 - **Phiên đăng nhập:** trình duyệt/WebView lưu token trong localStorage; app Android lưu token nền dưới dạng mã hoá AES-GCM bằng khoá trong Android Keystore. Token không ghi ra log, bị xoá khi đăng xuất hoặc phiên hết hạn. Mục **Thiết bị đang đăng nhập** cho phép thu hồi phiên từ xa.
 - **TLS:** app chấp nhận chứng chỉ tự ký của add-on cho đúng máy chủ đã cấu hình. Service nền chỉ kết nối tới đúng host đó.
 - **Không quảng cáo, không analytics:** app không chứa SDK quảng cáo, không dùng Google Play Services.
-- **Quyền ứng dụng:** micro và camera để gọi; thông báo để báo cuộc gọi, tin nhắn, cuộc gọi nhỡ; Bluetooth để chọn loa/tai nghe Bluetooth; dịch vụ nền và tối ưu pin để giữ kết nối; toàn màn hình để mở cuộc gọi trên màn hình khoá; nhận khởi động lại máy để tự bật lại trực tuyến nền; mạng và Wi-Fi để kết nối máy chủ.
+- **Quyền ứng dụng:** micro và camera để gọi (kể cả khi khoá màn hình, qua foreground service type `microphone`/`camera`); thông báo để báo cuộc gọi, tin nhắn, cuộc gọi nhỡ; Bluetooth để chọn loa/tai nghe Bluetooth; dịch vụ nền và xin miễn tối ưu pin để giữ kết nối; toàn màn hình để mở cuộc gọi trên màn hình khoá; nhận khởi động lại máy để tự bật lại trực tuyến nền; mạng và Wi-Fi để kết nối máy chủ.
 
 ---
 
@@ -334,13 +342,13 @@ Toàn bộ dữ liệu gia đình nằm trong `/data` của add-on: `family_voip
 | --- | --- |
 | Tên ứng dụng | Gọi Gia Đình |
 | Package | `vn.vndns.familyvoip` |
-| Phiên bản APK | 0.4.0 (versionCode 4) |
+| Phiên bản APK | 0.5.0 (versionCode 5) |
 | Android tối thiểu | 7.0 (API 24) |
 | SDK biên dịch / đích | 36 |
-| Kích thước APK | khoảng 100 KB |
-| SHA-256 APK | `9661dbc73dfe37bb38a9df9176e87564247facd133ffbd51e2454ee05477e68d` |
-| Khoá ký | Upload key phát hành `CN=Family VoIP, O=Family VoIP, C=VN` (cố định cho các bản 0.4.x) |
-| Add-on đi kèm | Family VoIP 0.4.0 cho Home Assistant (`amd64`, `aarch64`) |
+| Kích thước APK | khoảng 104 KB |
+| SHA-256 APK | `df1345dab5e17abede200d5c3d9fc4473849a2bacf994fed1006ff899db9aee1` |
+| Khoá ký | Upload key phát hành `CN=Family VoIP, O=Family VoIP, C=VN` (cố định cho các bản 0.4.x/0.5.x) |
+| Add-on đi kèm | Family VoIP 0.5.0 cho Home Assistant (`amd64`, `aarch64`) |
 | Giao thức tín hiệu | HTTPS/WSS tới add-on, WebSocket `/ws?device=android-bg` cho service nền |
 
 ### Quyền Android được khai báo
@@ -351,13 +359,22 @@ Toàn bộ dữ liệu gia đình nằm trong `/data` của add-on: `family_voip
 - `VIBRATE`: rung khi có cuộc gọi đến.
 - `WAKE_LOCK`: giữ CPU tỉnh khi service chạy nền để không bỏ lỡ cuộc gọi.
 - `POST_NOTIFICATIONS`: hiện thông báo trực tuyến, cuộc gọi, tin nhắn mới và cuộc gọi nhỡ trên Android 13+.
-- `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_SPECIAL_USE`: chạy service nền giữ kết nối nhận cuộc gọi.
+- `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_SPECIAL_USE`, `FOREGROUND_SERVICE_MICROPHONE`, `FOREGROUND_SERVICE_CAMERA`: chạy service nền giữ kết nối nhận cuộc gọi và giữ micro/camera khi đang gọi mà app xuống nền.
 - `USE_FULL_SCREEN_INTENT`: mở màn hình cuộc gọi trên màn hình khoá khi hệ thống cho phép.
-- `RECEIVE_BOOT_COMPLETED`: tự bật lại trực tuyến nền sau khi khởi động lại máy (không xin quyền miễn tối ưu pin).
+- `RECEIVE_BOOT_COMPLETED`: tự bật lại trực tuyến nền sau khi khởi động lại máy.
+- `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`: mở hộp thoại xin miễn tối ưu pin để ROM không ngủ kết nối/cắt micro.
 
 ---
 
 ## 16. Lịch sử phiên bản
+
+### APK 0.5.0
+
+- **Sửa lỗi Android 12–16 cắt micro/chặn chạy nền:** foreground service khai báo `specialUse|microphone|camera`; khi gọi, service nâng type để giữ micro (và camera nếu video) lúc khoá màn hình/chuyển app, hạ về `specialUse` khi kết thúc; cuộc gọi vẫn giữ FGS micro khi tắt **Trực tuyến nền**. Bọc an toàn khi hệ thống chặn khởi động nền; `BootReceiver` nhắc mở app nếu bị Android 15/16/ROM chặn.
+- **Bảng Chạy nền & quyền micro:** kiểm tra trạng thái micro, camera, tối ưu pin, hạn chế chạy nền, thông báo, toàn màn hình; nút sửa nhanh, xin miễn tối ưu pin trực tiếp, mở màn tự khởi chạy ROM hãng và cài đặt ứng dụng.
+- **WebView an toàn hơn:** chỉ cấp quyền micro/camera cho đúng origin máy chủ add-on; xử lý edge-to-edge/insets cho Android 15/16.
+- **Giao diện tối ưu theo thiết bị:** sidebar dải icon ở màn 961–1260px; thẻ gọi gọn 2 cột trên điện thoại; chat full màn hình (ẩn topbar/bottom nav) khi mở hội thoại; Cài đặt chia cột cân bằng trên màn rộng; modal dạng tấm trượt từ đáy trên điện thoại; thanh nút cuộc gọi không rớt hàng ở màn 320px và gọn trên màn thấp/xoay ngang.
+- Ký cùng upload key với 0.4.0, cài đè trực tiếp; `versionCode` 5, `versionName` 0.5.0.
 
 ### APK 0.4.0
 

@@ -1,5 +1,14 @@
 # Lịch sử phiên bản APK Gọi Gia Đình
 
+## 0.5.0 - 25/12/2026
+
+- Sửa lỗi Android 12–16 cắt micro khi khoá màn hình/chuyển app: foreground service type `specialUse|microphone|camera`, tự nâng khi bắt đầu gọi và hạ khi kết thúc; giữ micro kể cả khi tắt **Trực tuyến nền**.
+- Chống chặn chạy nền: bọc an toàn `ForegroundServiceStartNotAllowedException`/`SecurityException`; `BootReceiver` nhắc mở app nếu Android 15/16 hoặc ROM hãng chặn tự bật lại.
+- Thêm bảng **Chạy nền & quyền micro** trong Cài đặt: trạng thái micro, camera, tối ưu pin, hạn chế chạy nền, thông báo, toàn màn hình; nút sửa nhanh, xin miễn tối ưu pin trực tiếp và mở màn tự khởi chạy ROM hãng.
+- WebView chỉ cấp quyền micro/camera cho đúng origin máy chủ add-on; xử lý edge-to-edge/insets trên Android 15/16.
+- Giao diện tối ưu theo thiết bị: sidebar dải icon trên màn 961–1260px, thẻ gọi gọn 2 cột, chat full màn hình trên điện thoại, Cài đặt chia cột cân bằng trên màn rộng, modal tấm trượt từ đáy, nút cuộc gọi không rớt hàng ở 320px và gọn trên màn thấp/xoay ngang.
+- Tương thích add-on Family VoIP 0.5.0 (vẫn dùng được với 0.4.0/0.3.0 nhưng thiếu bảng chẩn đoán mới). `versionCode` 5, ký cùng upload key 0.4.0, cài đè trực tiếp; người cài APK 0.2.0 vẫn cần gỡ một lần.
+
 ## 0.4.0 - 25/12/2026
 
 - Thêm thông báo **tin nhắn mới** (kèm tên người gửi/tên nhóm; bấm mở đúng hội thoại) và **cuộc gọi nhỡ** (kèm nút **Gọi lại**) khi app đóng hoặc chạy nền.

@@ -1,5 +1,18 @@
 # Lịch sử phiên bản APK Gọi Gia Đình
 
+## 0.4.0 - 25/12/2026
+
+- Thêm thông báo **tin nhắn mới** (kèm tên người gửi/tên nhóm; bấm mở đúng hội thoại) và **cuộc gọi nhỡ** (kèm nút **Gọi lại**) khi app đóng hoặc chạy nền.
+- Thêm `BootReceiver` tự bật lại trực tuyến nền sau khi khởi động lại máy hoặc cập nhật app (Android 15/ROM hãng có thể chặn).
+- Thêm nút **Âm thanh** trong cuộc gọi: loa ngoài, ống nghe, tai nghe có dây, Bluetooth; tự xin quyền `BLUETOOTH_CONNECT` khi cần.
+- Thêm công tắc **Trực tuyến nền** trong Cài đặt để tắt service nền khi muốn tiết kiệm pin; service nhả wake lock/Wi-Fi lock khi app đang mở.
+- Thêm nút **Kiểm tra bản cập nhật** mở GitHub Releases của repo APK.
+- Token trực tuyến nền được mã hoá AES-GCM bằng khoá trong Android Keystore; tự mã hoá lại token cũ.
+- Thêm mục **Thiết bị đang đăng nhập** trong Cài đặt: xem thiết bị và thu hồi phiên từ xa (quản trị thấy toàn bộ gia đình).
+- App chuyển sang module SDK `familyvoip-client` phiên bản 0.4.0; `versionCode` 4, `versionName` 0.4.0.
+- **Đổi khoá ký:** bản 0.4.0 ký bằng upload key phát hành mới thay cho debug key của 0.2.0. Người dùng phải gỡ APK 0.2.0 một lần rồi cài lại; dữ liệu trên add-on giữ nguyên.
+- Tương thích add-on Family VoIP 0.4.0; với add-on 0.3.0 vẫn nhận được thông báo nhưng tên nhóm có thể dùng giá trị dự phòng.
+
 ## 0.2.0 - 25/12/2026
 
 - Thêm foreground service **Gọi Gia Đình đang trực tuyến**: giữ WebSocket nền, wake lock và Wi-Fi lock để nhận cuộc gọi khi app thu nhỏ, khoá màn hình hoặc bị vuốt khỏi đa nhiệm.

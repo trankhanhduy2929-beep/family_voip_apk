@@ -2,12 +2,14 @@
 
 Ứng dụng Android chính thức cho **Family VoIP - Gọi Gia Đình**, tổng đài gọi thoại, gọi video và nhắn tin nội bộ gia đình tự host trên Home Assistant.
 
-- **Tải APK mới nhất:** [family_voip-android-0.2.0.apk](apk/family_voip-android-0.2.0.apk)
+- **Tải APK mới nhất:** [family_voip-android-0.4.0-release.apk](apk/family_voip-android-0.4.0-release.apk)
 - **Trang phát hành:** [GitHub Releases](https://github.com/trankhanhduy2929-beep/family_voip_apk/releases/latest)
 - **Kiểm tra mã băm:** [SHA256SUMS](SHA256SUMS)
 - **Lịch sử phiên bản:** [CHANGELOG.md](CHANGELOG.md)
 
-Phiên bản APK hiện tại: **0.2.0** (versionCode 2, Android 7.0 trở lên). Add-on máy chủ khuyến nghị: **Family VoIP 0.3.0**.
+Phiên bản APK hiện tại: **0.4.0** (versionCode 4, Android 7.0 trở lên), ký bằng upload key phát hành. Add-on máy chủ khuyến nghị: **Family VoIP 0.4.0**.
+
+> **Nâng cấp từ APK 0.2.0:** bản 0.4.0 dùng khoá ký phát hành mới thay cho khoá debug cũ. Hãy gỡ bản 0.2.0 một lần rồi cài 0.4.0; dữ liệu trên add-on vẫn giữ nguyên.
 
 ---
 
@@ -35,8 +37,13 @@ Phiên bản APK hiện tại: **0.2.0** (versionCode 2, Android 7.0 trở lên)
 ## 1. Tính năng
 
 - **Gọi thoại và video WebRTC:** gọi trong LAN theo đường truyền trực tiếp P2P, độ trễ thấp; khi gọi khác mạng hoặc qua 4G, add-on tự hỗ trợ STUN và TURN.
-- **Nhận cuộc gọi khi app không mở:** từ APK 0.2.0, foreground service giữ kết nối WebSocket riêng và hiện thông báo thường trực “Gọi Gia Đình đang trực tuyến”. Điện thoại vẫn nhận cuộc gọi khi app thu nhỏ, khoá màn hình hoặc bị vuốt khỏi đa nhiệm.
+- **Nhận cuộc gọi, tin nhắn mới và cuộc gọi nhỡ khi app không mở:** foreground service giữ kết nối WebSocket riêng và hiện thông báo thường trực “Gọi Gia Đình đang trực tuyến”. Điện thoại vẫn nhận thông báo khi app thu nhỏ, khoá màn hình hoặc bị vuốt khỏi đa nhiệm.
+- **Thông báo tin nhắn mới và cuộc gọi nhỡ:** báo “Tin nhắn mới từ Mẹ” (hoặc tên nhóm), bấm vào mở đúng hội thoại; báo “Cuộc gọi nhỡ từ Bố” kèm nút **Gọi lại**.
 - **Trả lời từ màn hình khoá:** thông báo cuộc gọi đến có chuông, rung và nút **Nghe máy**, **Trả lời video**, **Chỉ nghe**, **Từ chối**. Bấm trả lời sẽ mở app và kết nối cuộc gọi; bấm từ chối xử lý ngay trên service.
+- **Điều khiển âm thanh cuộc gọi:** nút **Âm thanh** chuyển giữa loa ngoài, ống nghe, tai nghe có dây và Bluetooth (Android 12+).
+- **Tự bật lại sau khi khởi động lại máy:** service tự khôi phục nếu trực tuyến nền đang bật (trừ khi bị Force stop hoặc ROM chặn).
+- **Quản lý thiết bị:** xem danh sách thiết bị đang đăng nhập và thu hồi phiên từ xa trong Cài đặt; token nền mã hoá bằng Android Keystore.
+- **Tiết kiệm pin và kiểm tra cập nhật:** công tắc **Trực tuyến nền** trong Cài đặt để tắt hẳn kết nối nền khi cần; nút **Kiểm tra bản cập nhật** mở trang GitHub Releases.
 - **Nhiều thiết bị:** cùng một hồ sơ có thể đăng nhập trên điện thoại và trình duyệt. Thiết bị nào trả lời trước sẽ nhận cuộc gọi, máy kia tự tắt chuông.
 - **Chat gia đình:** chat chung cả nhà, chat riêng từng người, gửi ảnh, xem ảnh lớn, trạng thái đang nhập, đã gửi, đã xem, số tin chưa đọc và tải thêm tin cũ.
 - **Nhóm trò chuyện tự tạo:** đặt tên, chọn biểu tượng, màu và thành viên. Người tạo hoặc quản trị trong nhóm đổi tên, thêm bớt thành viên, xoá nhóm; thành viên tự rời nhóm.
@@ -54,13 +61,13 @@ Phiên bản APK hiện tại: **0.2.0** (versionCode 2, Android 7.0 trở lên)
 | Thành phần | Yêu cầu |
 | --- | --- |
 | Điện thoại | Android 7.0 (API 24) trở lên |
-| Máy chủ | Home Assistant chạy add-on **Family VoIP - Gọi nội bộ gia đình** 0.3.0 (khuyến nghị) |
+| Máy chủ | Home Assistant chạy add-on **Family VoIP - Gọi nội bộ gia đình** 0.4.0 (khuyến nghị) |
 | Kiến trúc Home Assistant | `amd64` hoặc `aarch64` |
 | Mạng trong nhà | Điện thoại và Home Assistant cùng Wi-Fi/LAN, hoặc cùng mạng Tailscale/WireGuard |
 | Gọi ngoài mạng/4G | Điện thoại truy cập được HTTPS của add-on qua Internet/VPN; cấu hình thêm TURN nếu mạng dùng CGNAT hoặc NAT đối xứng |
-| Quyền trên điện thoại | Micro, camera, thông báo; nên tắt tối ưu pin cho app |
+| Quyền trên điện thoại | Micro, camera, thông báo, Bluetooth (khi dùng loa/tai nghe Bluetooth); nên tắt tối ưu pin cho app |
 
-APK 0.2.0 vẫn dùng được với add-on 0.2.0 cũ, nhưng khi đó giao diện cũ chưa gọi service nền và app chỉ hoạt động như bản 0.1.0.
+APK 0.4.0 hoạt động tốt nhất với add-on 0.4.0. Với add-on 0.3.0, app vẫn nhận cuộc gọi và tin nhắn nhưng tên nhóm trong thông báo tin nhắn có thể dùng tên dự phòng. Người đang cài APK 0.2.0 ký debug key cần gỡ bản cũ một lần trước khi cài 0.4.0.
 
 ---
 
@@ -92,16 +99,16 @@ App Android cần truy cập được HTTPS tới add-on. Trong LAN, dùng `http
 
 ## 4. Cài đặt APK lên điện thoại
 
-1. Tải file [family_voip-android-0.2.0.apk](apk/family_voip-android-0.2.0.apk) hoặc tải từ [GitHub Releases](https://github.com/trankhanhduy2929-beep/family_voip_apk/releases/latest).
+1. Tải file [family_voip-android-0.4.0-release.apk](apk/family_voip-android-0.4.0-release.apk) hoặc tải từ [GitHub Releases](https://github.com/trankhanhduy2929-beep/family_voip_apk/releases/latest).
 2. Nếu muốn kiểm tra file tải về, so sánh mã SHA-256 với nội dung [SHA256SUMS](SHA256SUMS):
 
    ```text
-   4ed81b58ed77e7671dfdcefc013ce9e6e829543a27ebd090d0a1aafefdd83a53  family_voip-android-0.2.0.apk
+   9661dbc73dfe37bb38a9df9176e87564247facd133ffbd51e2454ee05477e68d  family_voip-android-0.4.0-release.apk
    ```
 
-   Trên điện thoại có thể dùng app kiểm tra checksum, hoặc trên máy tính chạy `sha256sum family_voip-android-0.2.0.apk`.
+   Trên điện thoại có thể dùng app kiểm tra checksum, hoặc trên máy tính chạy `sha256sum family_voip-android-0.4.0-release.apk`.
 3. Mở file APK trên điện thoại. Nếu Android hỏi, cho phép trình quản lý tệp/trình duyệt **cài đặt ứng dụng không xác định**.
-4. Bấm **Cài đặt**. Nếu đã cài bản 0.1.0, bản 0.2.0 dùng cùng chữ ký nên cài đè trực tiếp, không mất dữ liệu app.
+4. Bấm **Cài đặt**. Bản 0.4.0 dùng upload key phát hành mới. Nếu máy đang cài APK 0.2.0 (debug key), gỡ bản 0.2.0 trước rồi cài 0.4.0; dữ liệu trên add-on không bị xoá. Các bản 0.4.x sau này sẽ cài đè được lên nhau.
 
 ---
 
@@ -123,14 +130,15 @@ App Android cần truy cập được HTTPS tới add-on. Trong LAN, dùng `http
 
 ## 6. Bật quyền chạy nền và nhận cuộc gọi
 
-APK 0.2.0 dùng foreground service với thông báo thường trực, wake lock và Wi-Fi lock. Service mở một WebSocket riêng tới add-on, đổ chuông cuộc gọi đến và phối hợp với WebView để kết nối cuộc gọi.
+APK 0.4.0 dùng foreground service với thông báo thường trực. Service mở một WebSocket riêng tới add-on, đổ chuông cuộc gọi đến, báo tin nhắn mới, báo cuộc gọi nhỡ kèm nút **Gọi lại** và phối hợp với WebView để kết nối cuộc gọi. Khi app đang mở, service nhả wake lock/Wi-Fi lock; khi chạy nền, service giữ kết nối để không bỏ lỡ cuộc gọi. Công tắc **Trực tuyến nền** trong Cài đặt tắt hẳn service nền khi bạn muốn tiết kiệm pin.
 
 ### Bắt buộc kiểm tra
 
 1. **Quyền thông báo:** Android 13+ phải cho phép Thông báo. Vào **Cài đặt → Gọi trên điện thoại**; nếu thấy nút **Quyền thông báo**, bấm và bật quyền cho app.
 2. **Tối ưu pin:** vào **Cài đặt → Gọi trên điện thoại → Tối ưu pin**, chọn **Không tối ưu hoá** (hoặc **Unrestricted**) cho Gọi Gia Đình. Một số hãng như Xiaomi, OPPO, vivo, Samsung còn có mục tự khởi chạy và khoá app gần đây; nên cho phép app chạy nền và khoá app trong đa nhiệm.
 3. **Toàn màn hình (Android 14+):** nếu mục **Toàn màn hình** xuất hiện trong **Cài đặt → Gọi trên điện thoại**, bấm và bật quyền. Khi chưa bật, cuộc gọi vẫn đổ chuông và hiện thẻ thông báo đầu màn hình để trả lời, nhưng màn hình khoá có thể không tự sáng.
-4. **Không chọn Force stop:** nếu bạn vào Cài đặt hệ thống và bấm **Force stop**, hoặc khởi động lại điện thoại, service sẽ dừng cho đến khi mở lại app. Vuốt app khỏi đa nhiệm thì service vẫn tiếp tục chạy.
+4. **Bluetooth:** lần đầu chọn đường tiếng Bluetooth trong cuộc gọi, đồng ý quyền **Thiết bị lân cận/Bluetooth** (Android 12+).
+5. **Không chọn Force stop:** nếu bạn vào Cài đặt hệ thống và bấm **Force stop**, service sẽ dừng và không tự bật lại sau reboot cho tới khi mở app. Vuốt app khỏi đa nhiệm thì service vẫn tiếp tục chạy. Khi khởi động lại điện thoại bình thường, service tự bật lại nếu **Trực tuyến nền** đang bật; Android 15 hoặc một số ROM hãng có thể chặn, khi đó mở app một lần.
 
 ### Cách thử
 
@@ -248,9 +256,13 @@ Chọn lọc ồn mặc định, bật/tắt tự tối ưu băng thông, nghe t
 
 Đặt, đổi hoặc bỏ PIN hồ sơ. PIN gồm 4–6 chữ số. Nếu quên PIN, nhờ quản trị gia đình khác đặt lại.
 
+### Thiết bị đang đăng nhập
+
+Hiển thị các thiết bị/trình duyệt đang đăng nhập vào hồ sơ của bạn (quản trị gia đình thấy toàn bộ thiết bị của gia đình), kèm tên thiết bị và thời gian dùng gần nhất. Bấm nút thu hồi cạnh thiết bị lạ để đăng xuất thiết bị đó ngay; thiết bị bị thu hồi sẽ phải đăng nhập lại.
+
 ### Gọi trên điện thoại
 
-Hiển thị địa chỉ LAN, địa chỉ ngoài mạng (nếu add-on cấu hình `public_url`), trạng thái chạy nền, các nút **Quyền thông báo**, **Toàn màn hình**, **Tối ưu pin** khi có quyền chưa bật. Ngoài ra có **Đổi máy chủ** và **Tải lại app**.
+Hiển thị địa chỉ LAN, địa chỉ ngoài mạng (nếu add-on cấu hình `public_url`), trạng thái chạy nền, công tắc **Trực tuyến nền**, các nút **Quyền thông báo**, **Toàn màn hình**, **Tối ưu pin** khi có quyền chưa bật. Ngoài ra có **Đổi máy chủ**, **Tải lại app** và **Kiểm tra bản cập nhật**.
 
 ### Về tổng đài này
 
@@ -262,13 +274,13 @@ Hiển thị phiên bản add-on, thành viên, thông tin bảo mật và nút 
 
 ### Cập nhật APK
 
-Tải APK mới trong [Releases](https://github.com/trankhanhduy2929-beep/family_voip_apk/releases) rồi cài đè. Các bản APK chính thức dùng cùng một khoá ký nên Android giữ nguyên dữ liệu app và phiên đăng nhập. Nếu Android báo xung đột chữ ký, bạn đang cài bản build từ khoá khác; hãy gỡ bản cũ trước.
+Bấm **Kiểm tra bản cập nhật** trong **Cài đặt → Gọi trên điện thoại** để mở trang Releases, hoặc tải APK mới trong [Releases](https://github.com/trankhanhduy2929-beep/family_voip_apk/releases) rồi cài đè. Từ bản 0.4.0, các bản APK chính thức dùng chung upload key phát hành nên cài đè giữ nguyên dữ liệu app và phiên đăng nhập. Bản 0.4.0 không cài đè được lên APK 0.2.0 (debug key cũ): gỡ bản 0.2.0 một lần rồi cài 0.4.0.
 
 Khi add-on được nâng cấp, mở lại app hoặc bấm **Tải lại app** để tải giao diện mới.
 
 ### Đăng xuất
 
-Vào **Cài đặt → Về tổng đài này → Đăng xuất**. App gửi yêu cầu huỷ phiên tới add-on, xoá token khỏi thiết bị và tắt service nền. Dữ liệu gia đình trên Home Assistant vẫn giữ nguyên.
+Vào **Cài đặt → Về tổng đài này → Đăng xuất**. App gửi yêu cầu huỷ phiên tới add-on, xoá token khỏi thiết bị và tắt service nền. Dữ liệu gia đình trên Home Assistant vẫn giữ nguyên. Nếu làm mất điện thoại, vào **Cài đặt → Thiết bị đang đăng nhập** trên thiết bị khác để thu hồi phiên đó.
 
 ### Gỡ cài đặt
 
@@ -286,7 +298,10 @@ Toàn bộ dữ liệu gia đình nằm trong `/data` của add-on: `family_voip
 | --- | --- |
 | Không tìm thấy máy chủ trong LAN | Kiểm tra điện thoại cùng Wi-Fi với Home Assistant, router không bật AP/Client Isolation, add-on đã map cổng `8096/udp`; nhập tay `https://<IP-HA>:8443`. |
 | WebView báo lỗi chứng chỉ | Chỉ tiếp tục với đúng địa chỉ máy chủ nhà. Nếu đổi IP/tên miền, dùng **Đổi máy chủ** để nhập địa chỉ mới. |
-| App không đổ chuông khi đóng | Kiểm tra thông báo thường trực “Gọi Gia Đình đang trực tuyến” còn hiện; cấp quyền **Thông báo**; bấm **Tối ưu pin** để tắt tối ưu hoá; bật **Toàn màn hình** nếu có; không chọn Force stop. |
+| App không đổ chuông hoặc không báo tin nhắn/cuộc gọi nhỡ khi đóng | Kiểm tra thông báo thường trực “Gọi Gia Đình đang trực tuyến” còn hiện; kiểm tra công tắc **Trực tuyến nền** đang bật; cấp quyền **Thông báo**; bấm **Tối ưu pin** để tắt tối ưu hoá; bật **Toàn màn hình** nếu có; kiểm tra kênh thông báo **Tin nhắn mới** và **Cuộc gọi nhỡ** không bị tắt; không chọn Force stop. |
+| Không tự bật lại sau khi khởi động lại máy | Mở app một lần để bật lại; kiểm tra công tắc **Trực tuyến nền** và tối ưu pin. Android 15 hoặc ROM hãng có thể chặn khởi động service nền sau reboot. |
+| Không chuyển được sang loa/tai nghe Bluetooth | Đồng ý quyền **Thiết bị lân cận/Bluetooth** khi được hỏi; kiểm tra thiết bị Bluetooth đã kết nối trong Cài đặt hệ thống. |
+| Bấm thông báo tin nhắn không mở đúng hội thoại | Cần add-on 0.4.0 để có thông tin hội thoại; kiểm tra app còn đăng nhập đúng hồ sơ. |
 | Service nền tự tắt sau một lúc | Tắt tối ưu pin, cho phép tự khởi chạy và khoá app trong đa nhiệm (đặc biệt trên Xiaomi, OPPO, vivo, Samsung). |
 | Không có chuông nhưng vẫn thấy cuộc gọi | Kiểm tra âm lượng chuông/thông báo, chế độ im lặng hoặc Không làm phiền của điện thoại. |
 | Android 14 không tự sáng màn hình khoá | Vào **Cài đặt → Gọi trên điện thoại → Toàn màn hình** và bật quyền, hoặc mở khoá rồi trả lời từ thẻ thông báo. |
@@ -295,7 +310,7 @@ Toàn bộ dữ liệu gia đình nằm trong `/data` của add-on: `family_voip
 | Trình duyệt LAN không có micro/camera | Dùng `https://<IP-HA>:8443` hoặc mở qua thanh bên Home Assistant. Trên trình duyệt, chạm nhẹ màn hình một lần nếu chưa nghe thấy tiếng do chính sách autoplay. |
 | Không thấy nút tạo nhóm | Cần ít nhất một người thân khác trong nhà; nút **+** nằm ở đầu cột Tin nhắn. |
 | Quên PIN | Nhờ quản trị gia đình khác đặt lại PIN trong **Người thân trong nhà**. |
-| Cài APK báo chữ ký khác | Gỡ bản đang cài rồi cài lại APK chính thức từ repo này. |
+| Cài APK báo chữ ký khác | Gỡ bản đang cài (ví dụ APK 0.2.0 debug key) rồi cài lại APK 0.4.0 chính thức từ repo này. |
 | Đổi máy chủ xong không nhận cuộc gọi | Sau khi đổi máy chủ, đăng nhập lại để app bật service nền với địa chỉ mới. |
 
 ---
@@ -306,10 +321,10 @@ Toàn bộ dữ liệu gia đình nằm trong `/data` của add-on: `family_voip
 - **Media WebRTC:** tiếng và hình truyền trực tiếp P2P khi có thể; khi dùng TURN, gói đã mã hoá đi qua TURN và TURN không đọc được nội dung.
 - **STUN công khai:** add-on dùng STUN của Google/Cloudflare để tìm địa chỉ công khai. Không có tài khoản hay dữ liệu gia đình nào gửi tới các máy chủ này.
 - **PIN:** lưu dưới dạng băm PBKDF2-SHA256, không lưu PIN gốc.
-- **Phiên đăng nhập:** trình duyệt/WebView lưu token trong localStorage; app Android lưu thêm token trong SharedPreferences riêng của app để service nền tự kết nối lại. Token không ghi ra log, bị xoá khi đăng xuất hoặc phiên hết hạn.
+- **Phiên đăng nhập:** trình duyệt/WebView lưu token trong localStorage; app Android lưu token nền dưới dạng mã hoá AES-GCM bằng khoá trong Android Keystore. Token không ghi ra log, bị xoá khi đăng xuất hoặc phiên hết hạn. Mục **Thiết bị đang đăng nhập** cho phép thu hồi phiên từ xa.
 - **TLS:** app chấp nhận chứng chỉ tự ký của add-on cho đúng máy chủ đã cấu hình. Service nền chỉ kết nối tới đúng host đó.
 - **Không quảng cáo, không analytics:** app không chứa SDK quảng cáo, không dùng Google Play Services.
-- **Quyền ứng dụng:** micro và camera để gọi; thông báo để báo cuộc gọi; dịch vụ nền và tối ưu pin để giữ kết nối; toàn màn hình để mở cuộc gọi trên màn hình khoá; mạng và Wi-Fi để kết nối máy chủ.
+- **Quyền ứng dụng:** micro và camera để gọi; thông báo để báo cuộc gọi, tin nhắn, cuộc gọi nhỡ; Bluetooth để chọn loa/tai nghe Bluetooth; dịch vụ nền và tối ưu pin để giữ kết nối; toàn màn hình để mở cuộc gọi trên màn hình khoá; nhận khởi động lại máy để tự bật lại trực tuyến nền; mạng và Wi-Fi để kết nối máy chủ.
 
 ---
 
@@ -319,29 +334,40 @@ Toàn bộ dữ liệu gia đình nằm trong `/data` của add-on: `family_voip
 | --- | --- |
 | Tên ứng dụng | Gọi Gia Đình |
 | Package | `vn.vndns.familyvoip` |
-| Phiên bản APK | 0.2.0 (versionCode 2) |
+| Phiên bản APK | 0.4.0 (versionCode 4) |
 | Android tối thiểu | 7.0 (API 24) |
 | SDK biên dịch / đích | 36 |
-| Kích thước APK | khoảng 89 KB |
-| SHA-256 APK | `4ed81b58ed77e7671dfdcefc013ce9e6e829543a27ebd090d0a1aafefdd83a53` |
-| Khoá ký | `CN=Family VoIP Debug, O=FamilyVoip, C=VN` (cố định cho các bản cập nhật) |
-| Add-on đi kèm | Family VoIP 0.3.0 cho Home Assistant (`amd64`, `aarch64`) |
+| Kích thước APK | khoảng 100 KB |
+| SHA-256 APK | `9661dbc73dfe37bb38a9df9176e87564247facd133ffbd51e2454ee05477e68d` |
+| Khoá ký | Upload key phát hành `CN=Family VoIP, O=Family VoIP, C=VN` (cố định cho các bản 0.4.x) |
+| Add-on đi kèm | Family VoIP 0.4.0 cho Home Assistant (`amd64`, `aarch64`) |
 | Giao thức tín hiệu | HTTPS/WSS tới add-on, WebSocket `/ws?device=android-bg` cho service nền |
 
 ### Quyền Android được khai báo
 
 - `INTERNET`, `ACCESS_NETWORK_STATE`, `ACCESS_WIFI_STATE`: kết nối máy chủ và giữ Wi-Fi khi chạy nền.
 - `CAMERA`, `RECORD_AUDIO`, `MODIFY_AUDIO_SETTINGS`: gọi video, gọi thoại và định tuyến âm thanh.
+- `BLUETOOTH` (tối đa API 30), `BLUETOOTH_CONNECT`: chọn loa/tai nghe Bluetooth trong cuộc gọi.
 - `VIBRATE`: rung khi có cuộc gọi đến.
-- `WAKE_LOCK`: giữ CPU tỉnh để service nền không bỏ lỡ cuộc gọi.
-- `POST_NOTIFICATIONS`: hiện thông báo trực tuyến và cuộc gọi đến trên Android 13+.
+- `WAKE_LOCK`: giữ CPU tỉnh khi service chạy nền để không bỏ lỡ cuộc gọi.
+- `POST_NOTIFICATIONS`: hiện thông báo trực tuyến, cuộc gọi, tin nhắn mới và cuộc gọi nhỡ trên Android 13+.
 - `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_SPECIAL_USE`: chạy service nền giữ kết nối nhận cuộc gọi.
 - `USE_FULL_SCREEN_INTENT`: mở màn hình cuộc gọi trên màn hình khoá khi hệ thống cho phép.
-- `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`: mở hộp thoại xin miễn tối ưu pin.
+- `RECEIVE_BOOT_COMPLETED`: tự bật lại trực tuyến nền sau khi khởi động lại máy (không xin quyền miễn tối ưu pin).
 
 ---
 
 ## 16. Lịch sử phiên bản
+
+### APK 0.4.0
+
+- Thông báo **tin nhắn mới** (bấm mở đúng hội thoại) và **cuộc gọi nhỡ** (có nút **Gọi lại**) khi app đóng hoặc chạy nền.
+- Tự bật lại trực tuyến nền sau khi khởi động lại máy hoặc cập nhật app (phụ thuộc giới hạn Android 15/ROM).
+- Nút **Âm thanh** trong cuộc gọi chọn loa ngoài, ống nghe, tai nghe có dây, Bluetooth.
+- Công tắc **Trực tuyến nền** để tắt kết nối nền khi muốn tiết kiệm pin; service nhả khoá khi app đang mở.
+- Nút **Kiểm tra bản cập nhật** mở trang GitHub Releases.
+- Mục **Thiết bị đang đăng nhập** trong Cài đặt để xem và thu hồi phiên từ xa; token nền mã hoá bằng Android Keystore.
+- Ký bằng upload key phát hành mới thay cho debug key; cần gỡ APK 0.2.0 một lần khi nâng cấp.
 
 ### APK 0.2.0
 

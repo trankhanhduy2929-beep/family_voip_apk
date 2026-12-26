@@ -2,14 +2,14 @@
 
 Ứng dụng Android chính thức cho **Family VoIP - Gọi Gia Đình**, tổng đài gọi thoại, gọi video và nhắn tin nội bộ gia đình tự host trên Home Assistant.
 
-- **Tải APK mới nhất:** [family_voip-android-0.5.0-release.apk](apk/family_voip-android-0.5.0-release.apk)
+- **Tải APK mới nhất:** [family_voip-android-0.5.1-release.apk](apk/family_voip-android-0.5.1-release.apk)
 - **Trang phát hành:** [GitHub Releases](https://github.com/trankhanhduy2929-beep/family_voip_apk/releases/latest)
 - **Kiểm tra mã băm:** [SHA256SUMS](SHA256SUMS)
 - **Lịch sử phiên bản:** [CHANGELOG.md](CHANGELOG.md)
 
-Phiên bản APK hiện tại: **0.5.0** (versionCode 5, Android 7.0 trở lên), ký bằng upload key phát hành. Add-on máy chủ khuyến nghị: **Family VoIP 0.5.0**.
+Phiên bản APK hiện tại: **0.5.1** (versionCode 6, Android 7.0 trở lên), ký bằng upload key phát hành. Add-on máy chủ khuyến nghị: **Family VoIP 0.5.1**.
 
-> **Nâng cấp:** từ APK 0.4.0 cài đè trực tiếp lên 0.5.0, giữ nguyên dữ liệu và phiên đăng nhập. Người đang cài APK 0.2.0 (debug key cũ) cần gỡ bản 0.2.0 một lần rồi cài 0.5.0; dữ liệu trên add-on vẫn giữ nguyên.
+> **Nâng cấp:** từ APK 0.4.0/0.5.0 cài đè trực tiếp lên 0.5.1, giữ nguyên dữ liệu và phiên đăng nhập. Người đang cài APK 0.2.0 (debug key cũ) cần gỡ bản 0.2.0 một lần rồi cài 0.5.1; dữ liệu trên add-on vẫn giữ nguyên.
 
 ---
 
@@ -43,6 +43,7 @@ Phiên bản APK hiện tại: **0.5.0** (versionCode 5, Android 7.0 trở lên)
 - **Điều khiển âm thanh cuộc gọi:** nút **Âm thanh** chuyển giữa loa ngoài, ống nghe, tai nghe có dây và Bluetooth (Android 12+).
 - **Không bị cắt micro khi chạy nền (Android 12–16):** app dùng foreground service type `microphone`/`camera` trong lúc gọi; Cài đặt có bảng **Chạy nền & quyền micro** kiểm tra và sửa nhanh quyền micro/camera, tối ưu pin, hạn chế chạy nền, thông báo, toàn màn hình và tự khởi chạy ROM hãng.
 - **Giao diện tối ưu theo thiết bị:** sidebar thu gọn trên tablet/laptop, thẻ gọi gọn 2 cột trên điện thoại, chat full màn hình khi mở hội thoại, Cài đặt chia cột cân bằng trên màn rộng và một cột trên điện thoại.
+- **Kết nối nhanh bằng tên miền (0.5.1):** bấm **Mở nhanh trong app** trên trang cài đặt add-on để app tự điền máy chủ và kết nối qua liên kết `familyvoip://connect?...`; hoặc sao chép địa chỉ rồi bấm **Dán địa chỉ đã sao chép** ở màn hình đầu của app.
 - **Tự bật lại sau khi khởi động lại máy:** service tự khôi phục nếu trực tuyến nền đang bật (trừ khi bị Force stop hoặc ROM chặn).
 - **Quản lý thiết bị:** xem danh sách thiết bị đang đăng nhập và thu hồi phiên từ xa trong Cài đặt; token nền mã hoá bằng Android Keystore.
 - **Tiết kiệm pin và kiểm tra cập nhật:** công tắc **Trực tuyến nền** trong Cài đặt để tắt hẳn kết nối nền khi cần; nút **Kiểm tra bản cập nhật** mở trang GitHub Releases.
@@ -63,13 +64,13 @@ Phiên bản APK hiện tại: **0.5.0** (versionCode 5, Android 7.0 trở lên)
 | Thành phần | Yêu cầu |
 | --- | --- |
 | Điện thoại | Android 7.0 (API 24) trở lên |
-| Máy chủ | Home Assistant chạy add-on **Family VoIP - Gọi nội bộ gia đình** 0.5.0 (khuyến nghị) |
+| Máy chủ | Home Assistant chạy add-on **Family VoIP - Gọi nội bộ gia đình** 0.5.1 (khuyến nghị) |
 | Kiến trúc Home Assistant | `amd64` hoặc `aarch64` |
 | Mạng trong nhà | Điện thoại và Home Assistant cùng Wi-Fi/LAN, hoặc cùng mạng Tailscale/WireGuard |
 | Gọi ngoài mạng/4G | Điện thoại truy cập được HTTPS của add-on qua Internet/VPN; cấu hình thêm TURN nếu mạng dùng CGNAT hoặc NAT đối xứng |
 | Quyền trên điện thoại | Micro, camera, thông báo, Bluetooth (khi dùng loa/tai nghe Bluetooth); nên tắt tối ưu pin cho app |
 
-APK 0.5.0 hoạt động tốt nhất với add-on 0.5.0. Với add-on 0.4.0/0.3.0, app vẫn nhận cuộc gọi và tin nhắn nhưng không có bảng chẩn đoán **Chạy nền & quyền micro** mới và tên nhóm có thể dùng tên dự phòng. Người đang cài APK 0.2.0 ký debug key cần gỡ bản cũ một lần trước khi cài 0.5.0.
+APK 0.5.1 dùng tốt nhất với add-on 0.5.1 (nút **Mở nhanh trong app** cần add-on 0.5.1). Với add-on 0.5.0/0.4.0/0.3.0, app vẫn nhận cuộc gọi và tin nhắn nhưng thiếu nút mở nhanh từ web và có thể dùng tên nhóm dự phòng. Người đang cài APK 0.2.0 ký debug key cần gỡ bản cũ một lần trước khi cài 0.5.1.
 
 ---
 
@@ -101,16 +102,16 @@ App Android cần truy cập được HTTPS tới add-on. Trong LAN, dùng `http
 
 ## 4. Cài đặt APK lên điện thoại
 
-1. Tải file [family_voip-android-0.5.0-release.apk](apk/family_voip-android-0.5.0-release.apk) hoặc tải từ [GitHub Releases](https://github.com/trankhanhduy2929-beep/family_voip_apk/releases/latest).
+1. Tải file [family_voip-android-0.5.1-release.apk](apk/family_voip-android-0.5.1-release.apk) hoặc tải từ [GitHub Releases](https://github.com/trankhanhduy2929-beep/family_voip_apk/releases/latest).
 2. Nếu muốn kiểm tra file tải về, so sánh mã SHA-256 với nội dung [SHA256SUMS](SHA256SUMS):
 
    ```text
-   df1345dab5e17abede200d5c3d9fc4473849a2bacf994fed1006ff899db9aee1  family_voip-android-0.5.0-release.apk
+   c4ba424528f79569368888318bad42e75845621adb1f2813e10638589e4d5319  family_voip-android-0.5.1-release.apk
    ```
 
-   Trên điện thoại có thể dùng app kiểm tra checksum, hoặc trên máy tính chạy `sha256sum family_voip-android-0.5.0-release.apk`.
+   Trên điện thoại có thể dùng app kiểm tra checksum, hoặc trên máy tính chạy `sha256sum family_voip-android-0.5.1-release.apk`.
 3. Mở file APK trên điện thoại. Nếu Android hỏi, cho phép trình quản lý tệp/trình duyệt **cài đặt ứng dụng không xác định**.
-4. Bấm **Cài đặt**. Bản 0.5.0 cài đè trực tiếp lên 0.4.0, giữ nguyên dữ liệu app và phiên đăng nhập. Nếu máy đang cài APK 0.2.0 (debug key cũ), gỡ bản 0.2.0 trước rồi cài 0.5.0; dữ liệu trên add-on không bị xoá.
+4. Bấm **Cài đặt**. Bản 0.5.1 cài đè trực tiếp lên 0.4.0/0.5.0, giữ nguyên dữ liệu app và phiên đăng nhập. Nếu máy đang cài APK 0.2.0 (debug key cũ), gỡ bản 0.2.0 trước rồi cài 0.5.1; dữ liệu trên add-on không bị xoá.
 
 ---
 
@@ -127,6 +128,17 @@ App Android cần truy cập được HTTPS tới add-on. Trong LAN, dùng `http
 6. Sau khi đăng nhập, app tự bật service nền và hiện thông báo **“Gọi Gia Đình đang trực tuyến”**. Đây là dấu hiệu app sẵn sàng nhận cuộc gọi.
 
 > **Đổi máy chủ hoặc tải lại app:** vào **Cài đặt → Gọi trên điện thoại → Đổi máy chủ** hoặc **Tải lại app**. Đổi máy chủ sẽ tắt phiên trực tuyến nền hiện tại cho tới khi bạn kết nối và đăng nhập lại.
+
+---
+
+## 5.1. Kết nối nhanh bằng tên miền riêng (4G, ngoài LAN)
+
+Tên miền đang trỏ vào Home Assistant (ví dụ `https://home.example.com`) không dùng trực tiếp cho app được vì đó là giao diện Home Assistant, không phải add-on. Hãy tạo một **subdomain** trỏ vào add-on:
+
+1. Trong Cloudflare Tunnel của Home Assistant (hoặc reverse proxy Nginx/Caddy), thêm public hostname như `voip.example.com` → service `https://<IP-HA>:8443` (No TLS Verify, bật WebSocket). Không bật Cloudflare Access/login cho hostname này. Giữ nguyên tên miền chính cho Home Assistant.
+2. Trong Home Assistant → add-on Family VoIP → **Cấu hình** → đặt `public_url` = `voip.example.com` (add-on tự thêm `https://`) → lưu và khởi động lại add-on.
+3. Trên điện thoại đã cài app: mở giao diện Gọi Gia Đình → **Cài đặt → Gọi trên điện thoại** → bấm **Mở nhanh trong app** (hoặc bấm biểu tượng điện thoại cạnh địa chỉ LAN). App tự điền máy chủ và kết nối. Không bấm được liên kết thì bấm **Sao chép địa chỉ** rồi mở app lần đầu và bấm **Dán địa chỉ đã sao chép**.
+4. Trong nhà có thể bấm **Tìm máy chủ trong LAN** như trước; app nhớ máy chủ nên các lần sau chỉ cần chọn hồ sơ.
 
 ---
 
@@ -281,7 +293,7 @@ Hiển thị phiên bản add-on, thành viên, thông tin bảo mật và nút 
 
 ### Cập nhật APK
 
-Bấm **Kiểm tra bản cập nhật** trong **Cài đặt → Gọi trên điện thoại** để mở trang Releases, hoặc tải APK mới trong [Releases](https://github.com/trankhanhduy2929-beep/family_voip_apk/releases) rồi cài đè. Từ bản 0.4.0, các bản APK chính thức dùng chung upload key phát hành nên cài đè giữ nguyên dữ liệu app và phiên đăng nhập. Bản 0.5.0 cài đè trực tiếp lên 0.4.0. APK 0.2.0 (debug key cũ) phải gỡ một lần trước khi cài 0.5.0.
+Bấm **Kiểm tra bản cập nhật** trong **Cài đặt → Gọi trên điện thoại** để mở trang Releases, hoặc tải APK mới trong [Releases](https://github.com/trankhanhduy2929-beep/family_voip_apk/releases) rồi cài đè. Từ bản 0.4.0, các bản APK chính thức dùng chung upload key phát hành nên cài đè giữ nguyên dữ liệu app và phiên đăng nhập. Bản 0.5.1 cài đè trực tiếp lên 0.4.0/0.5.0. APK 0.2.0 (debug key cũ) phải gỡ một lần trước khi cài 0.5.1.
 
 Khi add-on được nâng cấp, mở lại app hoặc bấm **Tải lại app** để tải giao diện mới.
 
@@ -306,7 +318,7 @@ Toàn bộ dữ liệu gia đình nằm trong `/data` của add-on: `family_voip
 | Không tìm thấy máy chủ trong LAN | Kiểm tra điện thoại cùng Wi-Fi với Home Assistant, router không bật AP/Client Isolation, add-on đã map cổng `8096/udp`; nhập tay `https://<IP-HA>:8443`. |
 | WebView báo lỗi chứng chỉ | Chỉ tiếp tục với đúng địa chỉ máy chủ nhà. Nếu đổi IP/tên miền, dùng **Đổi máy chủ** để nhập địa chỉ mới. |
 | App không đổ chuông hoặc không báo tin nhắn/cuộc gọi nhỡ khi đóng | Mở **Cài đặt → Gọi trên điện thoại → Chạy nền & quyền micro** xem mục nào đang thiếu và bấm nút sửa; kiểm tra công tắc **Trực tuyến nền** đang bật; kiểm tra kênh thông báo **Tin nhắn mới** và **Cuộc gọi nhỡ** không bị tắt; không chọn Force stop. |
-| Micro bị tắt khi khoá màn hình hoặc chuyển app (Android 12–16) | Cập nhật APK 0.5.0; cấp quyền **Micro**; trong bảng **Chạy nền & quyền micro** bật **Tắt tối ưu pin** và mở **Tự khởi chạy** nếu ROM có; kiểm tra mục **Chạy nền** không báo bị hạn chế. |
+| Micro bị tắt khi khoá màn hình hoặc chuyển app (Android 12–16) | Cập nhật APK 0.5.1 trở lên; cấp quyền **Micro**; trong bảng **Chạy nền & quyền micro** bật **Tắt tối ưu pin** và mở **Tự khởi chạy** nếu ROM có; kiểm tra mục **Chạy nền** không báo bị hạn chế. |
 | Không tự bật lại sau khi khởi động lại máy | Nếu thấy thông báo **“Trực tuyến nền chưa tự bật lại”**, bấm vào để mở app và bật lại; kiểm tra công tắc **Trực tuyến nền**, tối ưu pin và mục **Tự khởi chạy** của ROM. Android 15/16 hoặc ROM hãng có thể chặn khởi động service nền sau reboot. |
 | Không chuyển được sang loa/tai nghe Bluetooth | Đồng ý quyền **Thiết bị lân cận/Bluetooth** khi được hỏi; kiểm tra thiết bị Bluetooth đã kết nối trong Cài đặt hệ thống. |
 | Bấm thông báo tin nhắn không mở đúng hội thoại | Cần add-on 0.4.0 trở lên để có thông tin hội thoại; kiểm tra app còn đăng nhập đúng hồ sơ. |
@@ -318,7 +330,7 @@ Toàn bộ dữ liệu gia đình nằm trong `/data` của add-on: `family_voip
 | Trình duyệt LAN không có micro/camera | Dùng `https://<IP-HA>:8443` hoặc mở qua thanh bên Home Assistant. Trên trình duyệt, chạm nhẹ màn hình một lần nếu chưa nghe thấy tiếng do chính sách autoplay. |
 | Không thấy nút tạo nhóm | Cần ít nhất một người thân khác trong nhà; nút **+** nằm ở đầu cột Tin nhắn. |
 | Quên PIN | Nhờ quản trị gia đình khác đặt lại PIN trong **Người thân trong nhà**. |
-| Cài APK báo chữ ký khác | Gỡ bản đang cài (ví dụ APK 0.2.0 debug key) rồi cài lại APK 0.5.0 chính thức từ repo này. |
+| Cài APK báo chữ ký khác | Gỡ bản đang cài (ví dụ APK 0.2.0 debug key) rồi cài lại APK 0.5.1 chính thức từ repo này. |
 | Đổi máy chủ xong không nhận cuộc gọi | Sau khi đổi máy chủ, đăng nhập lại để app bật service nền với địa chỉ mới. |
 
 ---
@@ -342,13 +354,13 @@ Toàn bộ dữ liệu gia đình nằm trong `/data` của add-on: `family_voip
 | --- | --- |
 | Tên ứng dụng | Gọi Gia Đình |
 | Package | `vn.vndns.familyvoip` |
-| Phiên bản APK | 0.5.0 (versionCode 5) |
+| Phiên bản APK | 0.5.1 (versionCode 6) |
 | Android tối thiểu | 7.0 (API 24) |
 | SDK biên dịch / đích | 36 |
-| Kích thước APK | khoảng 104 KB |
-| SHA-256 APK | `df1345dab5e17abede200d5c3d9fc4473849a2bacf994fed1006ff899db9aee1` |
+| Kích thước APK | khoảng 106 KB |
+| SHA-256 APK | `c4ba424528f79569368888318bad42e75845621adb1f2813e10638589e4d5319` |
 | Khoá ký | Upload key phát hành `CN=Family VoIP, O=Family VoIP, C=VN` (cố định cho các bản 0.4.x/0.5.x) |
-| Add-on đi kèm | Family VoIP 0.5.0 cho Home Assistant (`amd64`, `aarch64`) |
+| Add-on đi kèm | Family VoIP 0.5.1 cho Home Assistant (`amd64`, `aarch64`) |
 | Giao thức tín hiệu | HTTPS/WSS tới add-on, WebSocket `/ws?device=android-bg` cho service nền |
 
 ### Quyền Android được khai báo
@@ -367,6 +379,13 @@ Toàn bộ dữ liệu gia đình nằm trong `/data` của add-on: `family_voip
 ---
 
 ## 16. Lịch sử phiên bản
+
+### APK 0.5.1
+
+- **Cấu hình nhanh bằng tên miền:** nhận liên kết `familyvoip://connect?url=...` từ nút **Mở nhanh trong app** trên web Cài đặt (add-on 0.5.1) để tự điền máy chủ và kết nối ngay.
+- Thêm nút **Dán địa chỉ đã sao chép** ở màn hình máy chủ: tự tách URL HTTPS từ clipboard, chuẩn hoá và kết nối.
+- Thêm hướng dẫn tạo subdomain trỏ add-on HTTPS 8443 và đặt `public_url` để dùng ngoài LAN/4G ổn định.
+- `versionCode` 6, `versionName` 0.5.1, ký cùng upload key và cài đè trực tiếp lên 0.4.0/0.5.0; không đổi SDK 0.5.0 hay dữ liệu.
 
 ### APK 0.5.0
 

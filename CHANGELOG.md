@@ -1,5 +1,12 @@
 # Lịch sử phiên bản APK Gọi Gia Đình
 
+## 0.5.1 - 26/12/2026
+
+- **Kết nối nhanh bằng tên miền:** nhận liên kết `familyvoip://connect?url=...` từ nút **Mở nhanh trong app** trên web Cài đặt add-on (0.5.1) để tự điền máy chủ và kết nối ngay.
+- Thêm nút **Dán địa chỉ đã sao chép** ở màn hình máy chủ: tự tách URL HTTPS từ bộ nhớ tạm, chuẩn hoá và kết nối.
+- Tài liệu hướng dẫn tạo subdomain trỏ add-on HTTPS 8443 và cấu hình `public_url` cho 4G/ngoài LAN.
+- `versionCode` 6, `versionName` 0.5.1; ký cùng upload key, cài đè trực tiếp 0.4.0/0.5.0; vẫn dùng SDK 0.5.0.
+
 ## 0.5.0 - 25/12/2026
 
 - Sửa lỗi Android 12–16 cắt micro khi khoá màn hình/chuyển app: foreground service type `specialUse|microphone|camera`, tự nâng khi bắt đầu gọi và hạ khi kết thúc; giữ micro kể cả khi tắt **Trực tuyến nền**.

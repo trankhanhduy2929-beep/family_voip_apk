@@ -1,5 +1,12 @@
 # Lịch sử phiên bản APK Gọi Gia Đình
 
+## 0.5.2 - 26/12/2026
+
+- **Sửa màn hình đen sau khi đăng nhập trên tablet Android 16:** bỏ toàn bộ hiệu ứng blur `backdrop-filter` khỏi giao diện (sidebar, thanh điều hướng dưới, modal, nút gọi, thông số kết nối); các bề mặt kính chuyển sang nền gần đặc 0.96, giữ nguyên bảng màu ấm/xanh thông/gạch nung và light/dark.
+- **SDK Android 0.5.1:** bỏ ép `WebView.setLayerType(LAYER_TYPE_HARDWARE)`, dùng layer mặc định (`LAYER_TYPE_NONE`) để WebView không bị mất layer/đen sau hộp thoại quyền thông báo hoặc khi resume trên tablet.
+- Bỏ `fitsSystemWindows` trùng với xử lý insets edge-to-edge; app `versionCode` 7, `versionName` 0.5.2, ký cùng upload key, cài đè trực tiếp lên 0.4.0/0.5.0/0.5.1; không đổi dữ liệu hay giao thức.
+- Dùng tốt nhất với add-on Family VoIP 0.5.2.
+
 ## 0.5.1 - 26/12/2026
 
 - **Kết nối nhanh bằng tên miền:** nhận liên kết `familyvoip://connect?url=...` từ nút **Mở nhanh trong app** trên web Cài đặt add-on (0.5.1) để tự điền máy chủ và kết nối ngay.

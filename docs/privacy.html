@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chính sách quyền riêng tư — Gọi Gia Đình</title>
+<meta name="description" content="Chính sách quyền riêng tư của ứng dụng Gọi Gia Đình (Family VoIP).">
+<meta name="theme-color" content="#173f34">
+<style>
+  :root {
+    --paper: #f4eddc; --paper-2: #fcf8ee; --paper-3: #ece1ca;
+    --ink: #1b2a25; --soft: #475a52; --muted: #66766e;
+    --pine: #173f34; --pine-2: #1d5848; --terra: #c8502f; --gold: #c08822;
+    --line: rgba(27, 42, 37, 0.14);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; color: var(--ink); background: var(--paper);
+    background-image: radial-gradient(900px 500px at 90% -10%, rgba(200,136,34,.16), transparent 62%), radial-gradient(700px 460px at -10% 10%, rgba(29,88,72,.12), transparent 60%);
+    font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--pine-2); text-underline-offset: 2px; }
+  a:hover { color: var(--terra); }
+  :focus-visible { outline: 3px solid #1f6fb8; outline-offset: 2px; border-radius: 6px; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: clamp(18px, 4vw, 42px) clamp(16px, 4vw, 28px) 56px; }
+  header.top { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; flex-wrap: wrap; }
+  header.top img { width: 48px; height: 48px; border-radius: 14px; box-shadow: 0 10px 24px -12px rgba(23,63,52,.55); }
+  .brand { font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: 1.2rem; color: var(--pine); }
+  .brand small { display: block; font-family: system-ui, sans-serif; font-weight: 700; font-size: .66rem; letter-spacing: .15em; color: var(--terra); text-transform: uppercase; }
+  .nav { margin-left: auto; display: flex; gap: 8px; flex-wrap: wrap; }
+  .nav a { display: inline-flex; align-items: center; min-height: 38px; padding: 0 12px; border-radius: 10px; text-decoration: none; font-size: .85rem; font-weight: 700; color: var(--pine); background: var(--paper-2); border: 1px solid var(--line); }
+  .nav a:hover { border-color: var(--pine); color: var(--pine); }
+  .hero {
+    background: radial-gradient(520px 300px at 105% 0%, rgba(200,136,34,.34), transparent 70%), radial-gradient(420px 320px at -10% 110%, rgba(200,80,47,.28), transparent 70%), var(--pine);
+    color: #f8f1df; border-radius: 26px; padding: clamp(22px, 4vw, 38px); box-shadow: 0 26px 60px -34px rgba(23,63,52,.7);
+  }
+  .hero .eyebrow { margin: 0 0 6px; color: #e8bb6a; font-size: .72rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+  .hero h1 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(1.9rem, 5vw, 2.7rem); line-height: 1.08; margin: 0 0 10px; }
+  .hero p { margin: 0; color: #e7dfce; max-width: 62ch; }
+  .updated { display: inline-flex; margin-top: 16px; padding: 6px 12px; border-radius: 999px; background: rgba(248,241,223,.12); border: 1px solid rgba(248,241,223,.2); font-size: .8rem; font-weight: 700; color: #f8f1df; }
+  .toc { margin: 22px 0 6px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .toc a { font-size: .8rem; font-weight: 700; text-decoration: none; background: var(--paper-2); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; color: var(--pine); }
+  .card { background: var(--paper-2); border: 1px solid var(--line); border-radius: 22px; padding: clamp(18px, 3.2vw, 30px); margin-top: 16px; box-shadow: 0 18px 44px -34px rgba(23,63,52,.5); }
+  .card h2 { font-family: Georgia, "Times New Roman", serif; font-size: 1.35rem; margin: 0 0 8px; color: var(--pine); }
+  .card h3 { font-size: 1rem; margin: 20px 0 4px; color: var(--pine); }
+  .card p { margin: 0 0 12px; }
+  .card ul { margin: 0 0 12px; padding-left: 1.25rem; }
+  .card li { margin: 5px 0; }
+  .note { border-left: 4px solid var(--gold); background: #fbf2df; padding: 12px 14px; border-radius: 0 12px 12px 0; }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 2px; }
+  .pill { font-size: .78rem; font-weight: 700; padding: 5px 10px; border-radius: 999px; background: #dce9e0; color: var(--pine); }
+  .en { border-top: 1px dashed var(--line); margin-top: 26px; padding-top: 22px; }
+  .lang { font-size: .72rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--terra); margin-bottom: 4px; }
+  footer { margin-top: 24px; font-size: .84rem; color: var(--muted); text-align: center; }
+  footer a { color: var(--pine); }
+  @media (max-width: 520px) {
+    .nav { margin-left: 0; width: 100%; }
+    .toc { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <img src="icon-512.png" alt="">
+    <div class="brand"><small>Tổng đài gia đình</small>Gọi Gia Đình</div>
+    <nav class="nav" aria-label="Liên kết">
+      <a href="./">Hỗ trợ</a>
+      <a href="https://github.com/trankhanhduy2929-beep/family_voip_apk/releases/latest">Tải APK</a>
+      <a href="https://github.com/trankhanhduy2929-beep/family_voip_apk/issues">GitHub Issues</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <p class="eyebrow">Quyền riêng tư</p>
+    <h1>Chính sách quyền riêng tư</h1>
+    <p>Gọi Gia Đình là app Android cho tổng đài gia đình tự host trên Home Assistant. Nhà phát triển không vận hành máy chủ trung tâm, không có tài khoản do nhà phát triển quản lý, không quảng cáo và không theo dõi bạn.</p>
+    <span class="updated">Cập nhật lần cuối: 29/12/2026 · Áp dụng cho app 0.5.3 trở lên</span>
+  </section>
+
+  <nav class="toc" aria-label="Mục lục">
+    <a href="#vi-1">Dữ liệu thu thập</a>
+    <a href="#vi-2">Dữ liệu bạn dùng</a>
+    <a href="#vi-3">Quyền Android</a>
+    <a href="#vi-4">Cuộc gọi &amp; chia sẻ</a>
+    <a href="#vi-5">Chế độ demo</a>
+    <a href="#vi-6">Liên hệ</a>
+    <a href="#english">English</a>
+  </nav>
+
+  <section class="card" id="vi">
+    <div class="lang">Tiếng Việt</div>
+    <div class="pill-row">
+      <span class="pill">Không quảng cáo</span>
+      <span class="pill">Không analytics</span>
+      <span class="pill">Không SDK theo dõi</span>
+      <span class="pill">Dữ liệu ở lại máy chủ của bạn</span>
+    </div>
+
+    <h2 id="vi-1">1. Nhà phát triển thu thập gì?</h2>
+    <p>Không có. Nhà phát triển không nhận, không lưu, không bán và không chia sẻ dữ liệu của bạn. Ứng dụng không gửi dữ liệu đến máy chủ của nhà phát triển, không dùng Google Analytics, Firebase, quảng cáo hay SDK bên thứ ba nào khác.</p>
+
+    <h2 id="vi-2">2. Dữ liệu bạn dùng trong ứng dụng</h2>
+    <p>Khi bạn kết nối với add-on Family VoIP do bạn hoặc quản trị gia đình tự vận hành, dữ liệu sau được gửi trực tiếp tới địa chỉ HTTPS bạn nhập và lưu trên máy chủ đó:</p>
+    <ul>
+      <li><strong>Hồ sơ:</strong> tên gọi trong nhà, vai trò, biểu tượng/màu hoặc ảnh đại diện; PIN được máy chủ lưu dưới dạng băm PBKDF2.</li>
+      <li><strong>Tin nhắn:</strong> nội dung trò chuyện, ảnh bạn gửi, tên và thành viên nhóm.</li>
+      <li><strong>Cuộc gọi:</strong> lịch sử cuộc gọi (người gọi, loại thoại/video, trạng thái, thời lượng). Ứng dụng không ghi âm, không ghi hình nội dung cuộc gọi.</li>
+      <li><strong>Phiên đăng nhập:</strong> tên thiết bị, thời điểm đăng nhập để bạn quản lý và thu hồi phiên.</li>
+    </ul>
+    <p>Trên thiết bị, ứng dụng lưu token phiên (mã hoá AES-GCM bằng khoá trong Android Keystore cho dịch vụ nền), thiết lập giao diện và bộ nhớ đệm WebView. Đăng xuất, xoá dữ liệu ứng dụng hoặc gỡ cài đặt sẽ xoá các dữ liệu này.</p>
+
+    <h2 id="vi-3">3. Quyền Android và mục đích</h2>
+    <ul>
+      <li><strong>Micro:</strong> chỉ dùng khi bạn bắt đầu hoặc nhận cuộc gọi.</li>
+      <li><strong>Camera:</strong> chỉ dùng khi bạn gọi hoặc nhận cuộc gọi video.</li>
+      <li><strong>Thông báo:</strong> hiện cuộc gọi đến, tin nhắn mới và cuộc gọi nhỡ.</li>
+      <li><strong>Bluetooth / thiết bị lân cận:</strong> chuyển âm thanh cuộc gọi sang tai nghe hoặc loa Bluetooth.</li>
+      <li><strong>Ảnh:</strong> chỉ đọc ảnh bạn chủ động chọn qua bộ chọn ảnh của Android để làm ảnh đại diện hoặc gửi trong chat.</li>
+      <li><strong>Chạy nền, tối ưu pin, khởi động lại máy:</strong> giữ kết nối nhận cuộc gọi và tin nhắn khi app ở nền. Bạn có thể tắt trong Cài đặt → Gọi trên điện thoại → Trực tuyến nền.</li>
+      <li><strong>Internet:</strong> kết nối tới máy chủ do bạn cấu hình.</li>
+    </ul>
+    <p>Bạn có thể từ chối bất kỳ quyền nào; một số tính năng liên quan sẽ không dùng được cho tới khi bạn cấp quyền.</p>
+
+    <h2 id="vi-4">4. Cuộc gọi và chia sẻ</h2>
+    <p>Cuộc gọi WebRTC được mã hoá giữa hai thiết bị bằng DTLS-SRTP. Khi không thể kết nối trực tiếp, máy chủ của bạn có thể dùng TURN (do chủ máy chủ cấu hình, ví dụ coturn hoặc Cloudflare TURN); TURN chỉ chuyển tiếp gói đã mã hoá và không đọc được nội dung. Ứng dụng không tự động gửi danh bạ, vị trí hay thông tin thiết bị cho bên thứ ba.</p>
+
+    <h2 id="vi-5">5. Chế độ demo</h2>
+    <p>Khi bạn bấm <strong>Dùng thử bản demo (không cần máy chủ)</strong>, dữ liệu mẫu chỉ nằm trên thiết bị trong phiên WebView cục bộ. Chế độ demo không gọi mạng, không dùng micro/camera thật, không xin quyền Android và không bật dịch vụ nền. Thoát demo hoặc xoá dữ liệu ứng dụng sẽ xoá dữ liệu mẫu.</p>
+
+    <h2 id="vi-6">6. Trẻ em, thay đổi và liên hệ</h2>
+    <p>Ứng dụng không hướng tới trẻ em dưới 13 tuổi và nhà phát triển không cố ý thu thập dữ liệu của trẻ em. Quản trị gia đình tự thêm và quản lý thành viên trên máy chủ của mình.</p>
+    <p>Chính sách có thể được cập nhật; ngày cập nhật luôn ghi ở đầu trang và lịch sử thay đổi nằm trong kho mã công khai.</p>
+    <p class="note">Liên hệ hỗ trợ và báo lỗi qua GitHub Issues: <a href="https://github.com/trankhanhduy2929-beep/family_voip_apk/issues">github.com/trankhanhduy2929-beep/family_voip_apk/issues</a>. Mã nguồn và tài liệu: <a href="https://github.com/trankhanhduy2929-beep/family_voip_apk">github.com/trankhanhduy2929-beep/family_voip_apk</a>.</p>
+
+    <div class="en" id="english" lang="en">
+      <div class="lang">English</div>
+      <h2>Privacy Policy — Gọi Gia Đình (Family VoIP)</h2>
+      <p><strong>Last updated:</strong> 29 December 2026 · Applies to app version 0.5.3 and later.</p>
+      <p>Gọi Gia Đình is an Android client for a self-hosted family intercom that runs on the user's own Home Assistant add-on. The developer does not operate a central server, does not run an account system, and does not use ads, analytics or third-party tracking SDKs.</p>
+      <h3>1. Data the developer collects</h3>
+      <p>None. The developer does not receive, store, sell or share your data, and the app sends no data to the developer's servers.</p>
+      <h3>2. Data you use inside the app</h3>
+      <p>When you connect to a Family VoIP add-on that you or your family administrator host, the app sends the following directly to the HTTPS address you enter and stores it on that server:</p>
+      <ul>
+        <li><strong>Profile:</strong> display name, role, avatar emoji/color or photo; the server stores PINs as PBKDF2 hashes.</li>
+        <li><strong>Messages:</strong> chat text, images you send, group names and membership.</li>
+        <li><strong>Calls:</strong> call history (caller, audio/video, status, duration). The app does not record call audio or video.</li>
+        <li><strong>Sessions:</strong> device label and login timestamps so you can review or revoke sessions.</li>
+      </ul>
+      <p>On your device, the app stores a session token (AES-GCM encrypted with an Android Keystore key for the background service), UI preferences and WebView cache. Logging out, clearing app data or uninstalling removes this local data.</p>
+      <h3>3. Android permissions</h3>
+      <ul>
+        <li><strong>Microphone:</strong> only while you start or receive a call.</li>
+        <li><strong>Camera:</strong> only for video calls.</li>
+        <li><strong>Notifications:</strong> incoming calls, new messages and missed calls.</li>
+        <li><strong>Bluetooth / nearby devices:</strong> route call audio to Bluetooth headphones or speakers.</li>
+        <li><strong>Photos:</strong> only the image you pick through Android's system picker for your avatar or a chat message.</li>
+        <li><strong>Background, battery optimization, boot:</strong> keep the connection alive for calls and messages while the app is in the background. You can turn this off in Settings → Call on phone → Background online.</li>
+        <li><strong>Internet:</strong> connect only to the server address you configure.</li>
+      </ul>
+      <h3>4. Calls and sharing</h3>
+      <p>WebRTC calls are encrypted between the two devices with DTLS-SRTP. If a direct connection is impossible, your server may relay encrypted packets through a TURN server configured by your administrator (for example coturn or Cloudflare TURN). The app does not automatically send contacts, location or device identifiers to third parties.</p>
+      <h3>5. Demo mode</h3>
+      <p>When you tap <strong>Dùng thử bản demo (không cần máy chủ)</strong>, sample data stays on the device inside a local WebView session. Demo mode makes no network requests, uses no real microphone or camera, requests no Android permissions and starts no background service. Exiting demo or clearing app data removes the sample data.</p>
+      <h3>6. Children, changes and contact</h3>
+      <p>The app is not directed to children under 13 and the developer does not knowingly collect data from children. The family administrator manages members on their own server. Updates to this policy are published on this page with a new date.</p>
+      <p>Contact and bug reports: <a href="https://github.com/trankhanhduy2929-beep/family_voip_apk/issues">GitHub Issues</a>.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p><a href="./">Gọi Gia Đình — Trang hỗ trợ</a> · <a href="https://github.com/trankhanhduy2929-beep/family_voip_apk/releases/latest">Tải APK mới nhất</a></p>
+  </footer>
+</div>
+</body>
+</html>

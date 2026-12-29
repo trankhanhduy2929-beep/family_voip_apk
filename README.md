@@ -6,6 +6,7 @@
 - **Trang phát hành:** [GitHub Releases](https://github.com/trankhanhduy2929-beep/family_voip_apk/releases/latest)
 - **Kiểm tra mã băm:** [SHA256SUMS](SHA256SUMS)
 - **Lịch sử phiên bản:** [CHANGELOG.md](CHANGELOG.md)
+- **Hướng dẫn đưa lên Google Play (A–Z):** [PLAY_STORE.md](PLAY_STORE.md) · **Chính sách quyền riêng tư:** https://trankhanhduy2929-beep.github.io/family_voip_apk/privacy.html
 
 Phiên bản APK hiện tại: **0.5.3** (versionCode 8, Android 7.0 trở lên), ký bằng upload key phát hành. Add-on máy chủ khuyến nghị: **Family VoIP 0.5.3** (bump đồng bộ, không đổi máy chủ/giao thức).
 

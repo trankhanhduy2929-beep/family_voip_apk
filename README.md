@@ -7,7 +7,7 @@
 - **Kiểm tra mã băm:** [SHA256SUMS](SHA256SUMS)
 - **Lịch sử phiên bản:** [CHANGELOG.md](CHANGELOG.md)
 
-Phiên bản APK hiện tại: **0.5.3** (versionCode 8, Android 7.0 trở lên), ký bằng upload key phát hành. Add-on máy chủ khuyến nghị: **Family VoIP 0.5.2** (bản 0.5.3 chỉ đổi app Android).
+Phiên bản APK hiện tại: **0.5.3** (versionCode 8, Android 7.0 trở lên), ký bằng upload key phát hành. Add-on máy chủ khuyến nghị: **Family VoIP 0.5.3** (bump đồng bộ, không đổi máy chủ/giao thức).
 
 > **Nâng cấp:** từ APK 0.4.0/0.5.0/0.5.1/0.5.2 cài đè trực tiếp lên 0.5.3, giữ nguyên dữ liệu và phiên đăng nhập. Người đang cài APK 0.2.0 (debug key cũ) cần gỡ bản 0.2.0 một lần rồi cài 0.5.3; dữ liệu trên add-on vẫn giữ nguyên.
 
@@ -66,13 +66,13 @@ Phiên bản APK hiện tại: **0.5.3** (versionCode 8, Android 7.0 trở lên)
 | Thành phần | Yêu cầu |
 | --- | --- |
 | Điện thoại | Android 7.0 (API 24) trở lên |
-| Máy chủ | Home Assistant chạy add-on **Family VoIP - Gọi nội bộ gia đình** 0.5.2 (khuyến nghị) |
+| Máy chủ | Home Assistant chạy add-on **Family VoIP - Gọi nội bộ gia đình** 0.5.3 (khuyến nghị) |
 | Kiến trúc Home Assistant | `amd64` hoặc `aarch64` |
 | Mạng trong nhà | Điện thoại và Home Assistant cùng Wi-Fi/LAN, hoặc cùng mạng Tailscale/WireGuard |
 | Gọi ngoài mạng/4G | Điện thoại truy cập được HTTPS của add-on qua Internet/VPN; cấu hình thêm TURN nếu mạng dùng CGNAT hoặc NAT đối xứng |
 | Quyền trên điện thoại | Micro, camera, thông báo, Bluetooth (khi dùng loa/tai nghe Bluetooth); nên tắt tối ưu pin cho app |
 
-APK 0.5.3 dùng tốt nhất với add-on 0.5.2 (bản app này không đổi giao thức; nút **Mở nhanh trong app** cần add-on 0.5.1 trở lên). Với add-on 0.5.0/0.4.0/0.3.0, app vẫn nhận cuộc gọi và tin nhắn nhưng thiếu nút mở nhanh từ web và có thể dùng tên nhóm dự phòng. Người đang cài APK 0.2.0 ký debug key cần gỡ bản cũ một lần trước khi cài 0.5.3.
+APK 0.5.3 dùng tốt nhất với add-on 0.5.3 (bản này không đổi giao thức; nút **Mở nhanh trong app** cần add-on 0.5.1 trở lên). Với add-on 0.5.0/0.4.0/0.3.0, app vẫn nhận cuộc gọi và tin nhắn nhưng thiếu nút mở nhanh từ web và có thể dùng tên nhóm dự phòng. Người đang cài APK 0.2.0 ký debug key cần gỡ bản cũ một lần trước khi cài 0.5.3.
 
 ---
 
@@ -333,7 +333,7 @@ Toàn bộ dữ liệu gia đình nằm trong `/data` của add-on: `family_voip
 | Không tìm thấy máy chủ trong LAN | Kiểm tra điện thoại cùng Wi-Fi với Home Assistant, router không bật AP/Client Isolation, add-on đã map cổng `8096/udp`; nhập tay `https://<IP-HA>:8443`. |
 | WebView báo lỗi chứng chỉ | Chỉ tiếp tục với đúng địa chỉ máy chủ nhà. Nếu đổi IP/tên miền, dùng **Đổi máy chủ** để nhập địa chỉ mới. |
 | Muốn xem app mà chưa có máy chủ / gửi Google Play review | Bấm **Dùng thử bản demo (không cần máy chủ)** ở màn hình nhập máy chủ. Bản demo chạy cục bộ, dữ liệu mẫu, không cần mạng hay quyền; xem [PLAY_STORE.md](PLAY_STORE.md). |
-| Màn hình đen sau khi đăng nhập trên tablet Android 16 | Cập nhật add-on 0.5.2 và APK 0.5.3 (bỏ `backdrop-filter` + bỏ ép hardware layer WebView). Nếu vẫn còn, gửi tên máy và phiên bản **Android System WebView** trong Cài đặt → Ứng dụng để kiểm tra tiếp. |
+| Màn hình đen sau khi đăng nhập trên tablet Android 16 | Cập nhật add-on 0.5.3 và APK 0.5.3 (bỏ `backdrop-filter` + bỏ ép hardware layer WebView). Nếu vẫn còn, gửi tên máy và phiên bản **Android System WebView** trong Cài đặt → Ứng dụng để kiểm tra tiếp. |
 | App không đổ chuông hoặc không báo tin nhắn/cuộc gọi nhỡ khi đóng | Mở **Cài đặt → Gọi trên điện thoại → Chạy nền & quyền micro** xem mục nào đang thiếu và bấm nút sửa; kiểm tra công tắc **Trực tuyến nền** đang bật; kiểm tra kênh thông báo **Tin nhắn mới** và **Cuộc gọi nhỡ** không bị tắt; không chọn Force stop. |
 | Micro bị tắt khi khoá màn hình hoặc chuyển app (Android 12–16) | Cập nhật APK 0.5.3 trở lên; cấp quyền **Micro**; trong bảng **Chạy nền & quyền micro** bật **Tắt tối ưu pin** và mở **Tự khởi chạy** nếu ROM có; kiểm tra mục **Chạy nền** không báo bị hạn chế. |
 | Không tự bật lại sau khi khởi động lại máy | Nếu thấy thông báo **“Trực tuyến nền chưa tự bật lại”**, bấm vào để mở app và bật lại; kiểm tra công tắc **Trực tuyến nền**, tối ưu pin và mục **Tự khởi chạy** của ROM. Android 15/16 hoặc ROM hãng có thể chặn khởi động service nền sau reboot. |
@@ -377,7 +377,7 @@ Toàn bộ dữ liệu gia đình nằm trong `/data` của add-on: `family_voip
 | Kích thước APK | khoảng 480 KB (491.056 bytes, đã gồm giao diện demo) |
 | SHA-256 APK | `238bfb51e78261ff6e1ad28ae21a57b4aafb76071389379f6127caf761d1199f` |
 | Khoá ký | Upload key phát hành `CN=Family VoIP, O=Family VoIP, C=VN` (cố định cho các bản 0.4.x/0.5.x) |
-| Add-on đi kèm | Family VoIP 0.5.2 cho Home Assistant (`amd64`, `aarch64`); bản 0.5.3 chỉ đổi app Android |
+| Add-on đi kèm | Family VoIP 0.5.3 cho Home Assistant (`amd64`, `aarch64`); bump đồng bộ, không đổi máy chủ |
 | Giao thức tín hiệu | HTTPS/WSS tới add-on, WebSocket `/ws?device=android-bg` cho service nền |
 
 ### Quyền Android được khai báo
@@ -402,7 +402,7 @@ Toàn bộ dữ liệu gia đình nằm trong `/data` của add-on: `family_voip
 - **Chế độ demo cho Google Play review:** nút **Dùng thử bản demo (không cần máy chủ)** mở giao diện thật với dữ liệu mẫu cục bộ (gia đình Demo, 5 thành viên, nhóm, tin nhắn, lịch sử cuộc gọi, hồ sơ, cài đặt); mock REST/WebSocket/native/WebRTC ngay trong WebView.
 - Demo gửi tin có trả lời tự động; gọi thoại/video mô phỏng bằng canvas (không dùng micro/camera thật); nút **Gọi đến thử** mô phỏng cuộc gọi đến; thanh **DEMO** có nút **Thoát demo** để về màn hình máy chủ. Không gọi mạng, không xin quyền, không bật service nền.
 - Thêm/sửa thành viên, đổi tên nhà, tạo/sửa/xoá nhóm, gửi ảnh, đổi PIN, đăng xuất và chọn lại hồ sơ đều hoạt động trong demo.
-- `versionCode` 8, `versionName` 0.5.3, ký cùng upload key, cài đè 0.4.0/0.5.0/0.5.1/0.5.2; SDK Android giữ 0.5.1; add-on giữ 0.5.2.
+- `versionCode` 8, `versionName` 0.5.3, ký cùng upload key, cài đè 0.4.0/0.5.0/0.5.1/0.5.2; SDK Android giữ 0.5.1; add-on bump 0.5.3 (không đổi máy chủ).
 - Kèm [PLAY_STORE.md](PLAY_STORE.md): App access, khai báo FGS/quyền, data safety và checklist trước khi gửi Play.
 
 ### APK 0.5.2

@@ -83,7 +83,7 @@ Các quyền trong manifest (SDK `familyvoip-client` gộp cùng app):
 
 ## 6. Ghi chú kỹ thuật cho người phát hành
 
-- App Android 0.5.3 dùng SDK Android 0.5.1, add-on Family VoIP 0.5.2 (không đổi máy chủ trong bản này).
+- App Android 0.5.3 dùng SDK Android 0.5.1, add-on Family VoIP 0.5.3 (bump version đồng bộ; không đổi API/giao diện web/máy chủ trong bản này).
 - AAB/APK được build bằng Gradle 8.14.3 + AGP 8.13.2, `compileSdk`/`targetSdk` 36, `minSdk` 24.
 - Tests: `PLAY_STORE.md` này đi kèm bản build đã chạy kiểm tra giao diện demo headless (xem `CHANGELOG.md` 0.5.3); chưa chạy trên thiết bị/emulator Play thật trong lab.
 - Không đưa mật khẩu keystore, token Play Console hoặc `keystore.properties` vào repo.

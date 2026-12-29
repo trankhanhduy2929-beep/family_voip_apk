@@ -4,7 +4,7 @@
 
 - **Chế độ demo cho Google Play review:** nút **Dùng thử bản demo (không cần máy chủ)** ở màn hình đầu mở giao diện Gọi Gia Đình thật với dữ liệu mẫu cục bộ. Không gọi mạng, không dùng micro/camera thật, không bật service nền, không cần tài khoản hay quyền Android.
 - Mock REST/WebSocket/native/WebRTC ngay trong WebView: chat có trả lời tự động, gọi thoại/video mô phỏng (video canvas, lọc ồn, đường âm thanh, thông số), cuộc gọi đến thử, thêm/sửa thành viên, tạo nhóm, gửi ảnh, đổi PIN, đăng xuất/chọn hồ sơ khác. Thanh **DEMO** ghi rõ dữ liệu mẫu, có **Gọi đến thử** và **Thoát demo**.
-- `versionCode` 8, `versionName` 0.5.3; ký cùng upload key, cài đè 0.4.0/0.5.0/0.5.1/0.5.2; SDK Android giữ 0.5.1; add-on giữ 0.5.2.
+- `versionCode` 8, `versionName` 0.5.3; ký cùng upload key, cài đè 0.4.0/0.5.0/0.5.1/0.5.2; SDK Android giữ 0.5.1; add-on bump 0.5.3 (không đổi máy chủ).
 - Thêm [PLAY_STORE.md](PLAY_STORE.md) với hướng dẫn App access, khai báo foreground service/quyền và checklist trước khi upload.
 
 ## 0.5.2 - 26/12/2026
